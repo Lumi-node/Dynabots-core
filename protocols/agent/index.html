@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1764,173 +1764,173 @@
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>packages/core/dynabots_core/protocols/agent.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-42"> 42</a></span>
-<span class="normal"><a href="#__codelineno-0-43"> 43</a></span>
-<span class="normal"><a href="#__codelineno-0-44"> 44</a></span>
-<span class="normal"><a href="#__codelineno-0-45"> 45</a></span>
-<span class="normal"><a href="#__codelineno-0-46"> 46</a></span>
-<span class="normal"><a href="#__codelineno-0-47"> 47</a></span>
-<span class="normal"><a href="#__codelineno-0-48"> 48</a></span>
-<span class="normal"><a href="#__codelineno-0-49"> 49</a></span>
-<span class="normal"><a href="#__codelineno-0-50"> 50</a></span>
-<span class="normal"><a href="#__codelineno-0-51"> 51</a></span>
-<span class="normal"><a href="#__codelineno-0-52"> 52</a></span>
-<span class="normal"><a href="#__codelineno-0-53"> 53</a></span>
-<span class="normal"><a href="#__codelineno-0-54"> 54</a></span>
-<span class="normal"><a href="#__codelineno-0-55"> 55</a></span>
-<span class="normal"><a href="#__codelineno-0-56"> 56</a></span>
-<span class="normal"><a href="#__codelineno-0-57"> 57</a></span>
-<span class="normal"><a href="#__codelineno-0-58"> 58</a></span>
-<span class="normal"><a href="#__codelineno-0-59"> 59</a></span>
-<span class="normal"><a href="#__codelineno-0-60"> 60</a></span>
-<span class="normal"><a href="#__codelineno-0-61"> 61</a></span>
-<span class="normal"><a href="#__codelineno-0-62"> 62</a></span>
-<span class="normal"><a href="#__codelineno-0-63"> 63</a></span>
-<span class="normal"><a href="#__codelineno-0-64"> 64</a></span>
-<span class="normal"><a href="#__codelineno-0-65"> 65</a></span>
-<span class="normal"><a href="#__codelineno-0-66"> 66</a></span>
-<span class="normal"><a href="#__codelineno-0-67"> 67</a></span>
-<span class="normal"><a href="#__codelineno-0-68"> 68</a></span>
-<span class="normal"><a href="#__codelineno-0-69"> 69</a></span>
-<span class="normal"><a href="#__codelineno-0-70"> 70</a></span>
-<span class="normal"><a href="#__codelineno-0-71"> 71</a></span>
-<span class="normal"><a href="#__codelineno-0-72"> 72</a></span>
-<span class="normal"><a href="#__codelineno-0-73"> 73</a></span>
-<span class="normal"><a href="#__codelineno-0-74"> 74</a></span>
-<span class="normal"><a href="#__codelineno-0-75"> 75</a></span>
-<span class="normal"><a href="#__codelineno-0-76"> 76</a></span>
-<span class="normal"><a href="#__codelineno-0-77"> 77</a></span>
-<span class="normal"><a href="#__codelineno-0-78"> 78</a></span>
-<span class="normal"><a href="#__codelineno-0-79"> 79</a></span>
-<span class="normal"><a href="#__codelineno-0-80"> 80</a></span>
-<span class="normal"><a href="#__codelineno-0-81"> 81</a></span>
-<span class="normal"><a href="#__codelineno-0-82"> 82</a></span>
-<span class="normal"><a href="#__codelineno-0-83"> 83</a></span>
-<span class="normal"><a href="#__codelineno-0-84"> 84</a></span>
-<span class="normal"><a href="#__codelineno-0-85"> 85</a></span>
-<span class="normal"><a href="#__codelineno-0-86"> 86</a></span>
-<span class="normal"><a href="#__codelineno-0-87"> 87</a></span>
-<span class="normal"><a href="#__codelineno-0-88"> 88</a></span>
-<span class="normal"><a href="#__codelineno-0-89"> 89</a></span>
-<span class="normal"><a href="#__codelineno-0-90"> 90</a></span>
-<span class="normal"><a href="#__codelineno-0-91"> 91</a></span>
-<span class="normal"><a href="#__codelineno-0-92"> 92</a></span>
-<span class="normal"><a href="#__codelineno-0-93"> 93</a></span>
-<span class="normal"><a href="#__codelineno-0-94"> 94</a></span>
-<span class="normal"><a href="#__codelineno-0-95"> 95</a></span>
-<span class="normal"><a href="#__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#__codelineno-0-103">103</a></span>
-<span class="normal"><a href="#__codelineno-0-104">104</a></span>
-<span class="normal"><a href="#__codelineno-0-105">105</a></span>
-<span class="normal"><a href="#__codelineno-0-106">106</a></span>
-<span class="normal"><a href="#__codelineno-0-107">107</a></span>
-<span class="normal"><a href="#__codelineno-0-108">108</a></span>
-<span class="normal"><a href="#__codelineno-0-109">109</a></span>
-<span class="normal"><a href="#__codelineno-0-110">110</a></span>
-<span class="normal"><a href="#__codelineno-0-111">111</a></span>
-<span class="normal"><a href="#__codelineno-0-112">112</a></span>
-<span class="normal"><a href="#__codelineno-0-113">113</a></span>
-<span class="normal"><a href="#__codelineno-0-114">114</a></span>
-<span class="normal"><a href="#__codelineno-0-115">115</a></span>
-<span class="normal"><a href="#__codelineno-0-116">116</a></span>
-<span class="normal"><a href="#__codelineno-0-117">117</a></span>
-<span class="normal"><a href="#__codelineno-0-118">118</a></span>
-<span class="normal"><a href="#__codelineno-0-119">119</a></span>
-<span class="normal"><a href="#__codelineno-0-120">120</a></span>
-<span class="normal"><a href="#__codelineno-0-121">121</a></span>
-<span class="normal"><a href="#__codelineno-0-122">122</a></span>
-<span class="normal"><a href="#__codelineno-0-123">123</a></span>
-<span class="normal"><a href="#__codelineno-0-124">124</a></span>
-<span class="normal"><a href="#__codelineno-0-125">125</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="nd">@runtime_checkable</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43"></a><span class="k">class</span><span class="w"> </span><span class="nc">Agent</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-0-45" name="__codelineno-0-45"></a><span class="sd">    Protocol for agents that participate in DynaBots orchestration.</span>
-<a id="__codelineno-0-46" name="__codelineno-0-46"></a>
-<a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="sd">    Required properties:</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48"></a><span class="sd">    - name: Unique agent identifier</span>
-<a id="__codelineno-0-49" name="__codelineno-0-49"></a><span class="sd">    - capabilities: List of capability names this agent supports</span>
-<a id="__codelineno-0-50" name="__codelineno-0-50"></a>
-<a id="__codelineno-0-51" name="__codelineno-0-51"></a><span class="sd">    Optional properties:</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52"></a><span class="sd">    - domains: Domain keywords for intelligent routing (e.g., ["data", "etl"])</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="sd">    - description: Human-readable description</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54"></a>
-<a id="__codelineno-0-55" name="__codelineno-0-55"></a><span class="sd">    Required methods:</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56"></a><span class="sd">    - process_task: Execute a task described in natural language</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57"></a><span class="sd">    - health_check: Liveness check</span>
-<a id="__codelineno-0-58" name="__codelineno-0-58"></a>
-<a id="__codelineno-0-59" name="__codelineno-0-59"></a><span class="sd">    Optional methods:</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="sd">    - execute_capability: Direct capability execution (legacy mode)</span>
-<a id="__codelineno-0-61" name="__codelineno-0-61"></a><span class="sd">    """</span>
-<a id="__codelineno-0-62" name="__codelineno-0-62"></a>
-<a id="__codelineno-0-63" name="__codelineno-0-63"></a>    <span class="nd">@property</span>
-<a id="__codelineno-0-64" name="__codelineno-0-64"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="w">        </span><span class="sd">"""Unique agent identifier."""</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66"></a>        <span class="o">...</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67"></a>
-<a id="__codelineno-0-68" name="__codelineno-0-68"></a>    <span class="nd">@property</span>
-<a id="__codelineno-0-69" name="__codelineno-0-69"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">capabilities</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<a id="__codelineno-0-70" name="__codelineno-0-70"></a><span class="w">        </span><span class="sd">"""List of capability names this agent supports."""</span>
-<a id="__codelineno-0-71" name="__codelineno-0-71"></a>        <span class="o">...</span>
-<a id="__codelineno-0-72" name="__codelineno-0-72"></a>
-<a id="__codelineno-0-73" name="__codelineno-0-73"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process_task</span><span class="p">(</span>
-<a id="__codelineno-0-74" name="__codelineno-0-74"></a>        <span class="bp">self</span><span class="p">,</span>
-<a id="__codelineno-0-75" name="__codelineno-0-75"></a>        <span class="n">task_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="__codelineno-0-76" name="__codelineno-0-76"></a>        <span class="n">context</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
-<a id="__codelineno-0-77" name="__codelineno-0-77"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"TaskResult"</span><span class="p">:</span>
-<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="w">        </span><span class="sd">"""</span>
-<a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="sd">        Smart Mode: Execute a task described in natural language.</span>
-<a id="__codelineno-0-80" name="__codelineno-0-80"></a>
-<a id="__codelineno-0-81" name="__codelineno-0-81"></a><span class="sd">        The agent uses its own LLM and tool schemas to decide how</span>
-<a id="__codelineno-0-82" name="__codelineno-0-82"></a><span class="sd">        to accomplish the task. This is the preferred execution mode.</span>
-<a id="__codelineno-0-83" name="__codelineno-0-83"></a>
-<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="sd">        Args:</span>
-<a id="__codelineno-0-85" name="__codelineno-0-85"></a><span class="sd">            task_description: Natural language description of what to do.</span>
-<a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="sd">            context: Execution context including:</span>
-<a id="__codelineno-0-87" name="__codelineno-0-87"></a><span class="sd">                - task_id: Unique task identifier</span>
-<a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="sd">                - workflow_id: Parent workflow ID</span>
-<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="sd">                - parent_results: Results from upstream tasks</span>
-<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="sd">                - user_context: User information (email, etc.)</span>
-<a id="__codelineno-0-91" name="__codelineno-0-91"></a>
-<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="sd">        Returns:</span>
-<a id="__codelineno-0-93" name="__codelineno-0-93"></a><span class="sd">            TaskResult with the execution outcome.</span>
-<a id="__codelineno-0-94" name="__codelineno-0-94"></a>
-<a id="__codelineno-0-95" name="__codelineno-0-95"></a><span class="sd">        Example:</span>
-<a id="__codelineno-0-96" name="__codelineno-0-96"></a><span class="sd">            async def process_task(self, task_description, context):</span>
-<a id="__codelineno-0-97" name="__codelineno-0-97"></a><span class="sd">                # Use your agent's LLM to understand the task</span>
-<a id="__codelineno-0-98" name="__codelineno-0-98"></a><span class="sd">                plan = await self.llm.plan(task_description, self.tools)</span>
-<a id="__codelineno-0-99" name="__codelineno-0-99"></a>
-<a id="__codelineno-0-100" name="__codelineno-0-100"></a><span class="sd">                # Execute the plan</span>
-<a id="__codelineno-0-101" name="__codelineno-0-101"></a><span class="sd">                result = await self.execute_plan(plan)</span>
-<a id="__codelineno-0-102" name="__codelineno-0-102"></a>
-<a id="__codelineno-0-103" name="__codelineno-0-103"></a><span class="sd">                return TaskResult.success(</span>
-<a id="__codelineno-0-104" name="__codelineno-0-104"></a><span class="sd">                    task_id=context["task_id"],</span>
-<a id="__codelineno-0-105" name="__codelineno-0-105"></a><span class="sd">                    data=result</span>
-<a id="__codelineno-0-106" name="__codelineno-0-106"></a><span class="sd">                )</span>
-<a id="__codelineno-0-107" name="__codelineno-0-107"></a><span class="sd">        """</span>
-<a id="__codelineno-0-108" name="__codelineno-0-108"></a>        <span class="o">...</span>
-<a id="__codelineno-0-109" name="__codelineno-0-109"></a>
-<a id="__codelineno-0-110" name="__codelineno-0-110"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="__codelineno-0-111" name="__codelineno-0-111"></a><span class="w">        </span><span class="sd">"""</span>
-<a id="__codelineno-0-112" name="__codelineno-0-112"></a><span class="sd">        Check if this agent is healthy and ready to process tasks.</span>
-<a id="__codelineno-0-113" name="__codelineno-0-113"></a>
-<a id="__codelineno-0-114" name="__codelineno-0-114"></a><span class="sd">        Returns:</span>
-<a id="__codelineno-0-115" name="__codelineno-0-115"></a><span class="sd">            True if healthy, False otherwise.</span>
-<a id="__codelineno-0-116" name="__codelineno-0-116"></a>
-<a id="__codelineno-0-117" name="__codelineno-0-117"></a><span class="sd">        Example:</span>
-<a id="__codelineno-0-118" name="__codelineno-0-118"></a><span class="sd">            async def health_check(self) -&gt; bool:</span>
-<a id="__codelineno-0-119" name="__codelineno-0-119"></a><span class="sd">                try:</span>
-<a id="__codelineno-0-120" name="__codelineno-0-120"></a><span class="sd">                    await self.db.ping()</span>
-<a id="__codelineno-0-121" name="__codelineno-0-121"></a><span class="sd">                    return True</span>
-<a id="__codelineno-0-122" name="__codelineno-0-122"></a><span class="sd">                except Exception:</span>
-<a id="__codelineno-0-123" name="__codelineno-0-123"></a><span class="sd">                    return False</span>
-<a id="__codelineno-0-124" name="__codelineno-0-124"></a><span class="sd">        """</span>
-<a id="__codelineno-0-125" name="__codelineno-0-125"></a>        <span class="o">...</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-42"> 42</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-43"> 43</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-44"> 44</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-45"> 45</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-46"> 46</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-47"> 47</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-48"> 48</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-49"> 49</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-50"> 50</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-51"> 51</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-52"> 52</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-53"> 53</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-54"> 54</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-55"> 55</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-56"> 56</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-57"> 57</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-58"> 58</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-59"> 59</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-60"> 60</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-61"> 61</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-62"> 62</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-63"> 63</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-64"> 64</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-65"> 65</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent--source--__codelineno-0-125">125</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-42" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-42"></a><span class="nd">@runtime_checkable</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-43" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-43"></a><span class="k">class</span><span class="w"> </span><span class="nc">Agent</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-44" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-44"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-45" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-45"></a><span class="sd">    Protocol for agents that participate in DynaBots orchestration.</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-46" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-46"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-47" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-47"></a><span class="sd">    Required properties:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-48" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-48"></a><span class="sd">    - name: Unique agent identifier</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-49" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-49"></a><span class="sd">    - capabilities: List of capability names this agent supports</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-50" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-50"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-51" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-51"></a><span class="sd">    Optional properties:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-52" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-52"></a><span class="sd">    - domains: Domain keywords for intelligent routing (e.g., ["data", "etl"])</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-53" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-53"></a><span class="sd">    - description: Human-readable description</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-54" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-54"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-55" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-55"></a><span class="sd">    Required methods:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-56" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-56"></a><span class="sd">    - process_task: Execute a task described in natural language</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-57" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-57"></a><span class="sd">    - health_check: Liveness check</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-58" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-58"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-59" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-59"></a><span class="sd">    Optional methods:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-60" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-60"></a><span class="sd">    - execute_capability: Direct capability execution (legacy mode)</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-61" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-61"></a><span class="sd">    """</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-62" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-62"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-63" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-63"></a>    <span class="nd">@property</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-64" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-64"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-65" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-65"></a><span class="w">        </span><span class="sd">"""Unique agent identifier."""</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-66" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-66"></a>        <span class="o">...</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-67" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-67"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-68" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-68"></a>    <span class="nd">@property</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-69" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-69"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">capabilities</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-70" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-70"></a><span class="w">        </span><span class="sd">"""List of capability names this agent supports."""</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-71" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-71"></a>        <span class="o">...</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-72" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-72"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-73" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-73"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process_task</span><span class="p">(</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-74" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-74"></a>        <span class="bp">self</span><span class="p">,</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-75" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-75"></a>        <span class="n">task_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-76" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-76"></a>        <span class="n">context</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-77" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-77"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"TaskResult"</span><span class="p">:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-78" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-78"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-79" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-79"></a><span class="sd">        Smart Mode: Execute a task described in natural language.</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-80" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-80"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-81" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-81"></a><span class="sd">        The agent uses its own LLM and tool schemas to decide how</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-82" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-82"></a><span class="sd">        to accomplish the task. This is the preferred execution mode.</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-83" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-83"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-84" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-84"></a><span class="sd">        Args:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-85" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-85"></a><span class="sd">            task_description: Natural language description of what to do.</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-86" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-86"></a><span class="sd">            context: Execution context including:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-87" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-87"></a><span class="sd">                - task_id: Unique task identifier</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-88" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-88"></a><span class="sd">                - workflow_id: Parent workflow ID</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-89" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-89"></a><span class="sd">                - parent_results: Results from upstream tasks</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-90" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-90"></a><span class="sd">                - user_context: User information (email, etc.)</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-91" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-91"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-92" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-92"></a><span class="sd">        Returns:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-93" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-93"></a><span class="sd">            TaskResult with the execution outcome.</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-94" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-94"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-95" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-95"></a><span class="sd">        Example:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-96" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-96"></a><span class="sd">            async def process_task(self, task_description, context):</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-97" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-97"></a><span class="sd">                # Use your agent's LLM to understand the task</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-98" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-98"></a><span class="sd">                plan = await self.llm.plan(task_description, self.tools)</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-99" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-99"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-100" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-100"></a><span class="sd">                # Execute the plan</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-101" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-101"></a><span class="sd">                result = await self.execute_plan(plan)</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-102" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-102"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-103" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-103"></a><span class="sd">                return TaskResult.success(</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-104" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-104"></a><span class="sd">                    task_id=context["task_id"],</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-105" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-105"></a><span class="sd">                    data=result</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-106" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-106"></a><span class="sd">                )</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-107" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-107"></a><span class="sd">        """</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-108" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-108"></a>        <span class="o">...</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-109" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-109"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-110" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-110"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-111" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-111"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-112" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-112"></a><span class="sd">        Check if this agent is healthy and ready to process tasks.</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-113" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-113"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-114" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-114"></a><span class="sd">        Returns:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-115" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-115"></a><span class="sd">            True if healthy, False otherwise.</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-116" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-116"></a>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-117" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-117"></a><span class="sd">        Example:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-118" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-118"></a><span class="sd">            async def health_check(self) -&gt; bool:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-119" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-119"></a><span class="sd">                try:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-120" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-120"></a><span class="sd">                    await self.db.ping()</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-121" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-121"></a><span class="sd">                    return True</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-122" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-122"></a><span class="sd">                except Exception:</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-123" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-123"></a><span class="sd">                    return False</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-124" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-124"></a><span class="sd">        """</span>
+<a id="dynabots_core.protocols.agent.Agent--source--__codelineno-0-125" name="dynabots_core.protocols.agent.Agent--source--__codelineno-0-125"></a>        <span class="o">...</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -2044,37 +2044,37 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>packages/core/dynabots_core/protocols/agent.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-110">110</a></span>
-<span class="normal"><a href="#__codelineno-0-111">111</a></span>
-<span class="normal"><a href="#__codelineno-0-112">112</a></span>
-<span class="normal"><a href="#__codelineno-0-113">113</a></span>
-<span class="normal"><a href="#__codelineno-0-114">114</a></span>
-<span class="normal"><a href="#__codelineno-0-115">115</a></span>
-<span class="normal"><a href="#__codelineno-0-116">116</a></span>
-<span class="normal"><a href="#__codelineno-0-117">117</a></span>
-<span class="normal"><a href="#__codelineno-0-118">118</a></span>
-<span class="normal"><a href="#__codelineno-0-119">119</a></span>
-<span class="normal"><a href="#__codelineno-0-120">120</a></span>
-<span class="normal"><a href="#__codelineno-0-121">121</a></span>
-<span class="normal"><a href="#__codelineno-0-122">122</a></span>
-<span class="normal"><a href="#__codelineno-0-123">123</a></span>
-<span class="normal"><a href="#__codelineno-0-124">124</a></span>
-<span class="normal"><a href="#__codelineno-0-125">125</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-110" name="__codelineno-0-110"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="__codelineno-0-111" name="__codelineno-0-111"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-0-112" name="__codelineno-0-112"></a><span class="sd">    Check if this agent is healthy and ready to process tasks.</span>
-<a id="__codelineno-0-113" name="__codelineno-0-113"></a>
-<a id="__codelineno-0-114" name="__codelineno-0-114"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-115" name="__codelineno-0-115"></a><span class="sd">        True if healthy, False otherwise.</span>
-<a id="__codelineno-0-116" name="__codelineno-0-116"></a>
-<a id="__codelineno-0-117" name="__codelineno-0-117"></a><span class="sd">    Example:</span>
-<a id="__codelineno-0-118" name="__codelineno-0-118"></a><span class="sd">        async def health_check(self) -&gt; bool:</span>
-<a id="__codelineno-0-119" name="__codelineno-0-119"></a><span class="sd">            try:</span>
-<a id="__codelineno-0-120" name="__codelineno-0-120"></a><span class="sd">                await self.db.ping()</span>
-<a id="__codelineno-0-121" name="__codelineno-0-121"></a><span class="sd">                return True</span>
-<a id="__codelineno-0-122" name="__codelineno-0-122"></a><span class="sd">            except Exception:</span>
-<a id="__codelineno-0-123" name="__codelineno-0-123"></a><span class="sd">                return False</span>
-<a id="__codelineno-0-124" name="__codelineno-0-124"></a><span class="sd">    """</span>
-<a id="__codelineno-0-125" name="__codelineno-0-125"></a>    <span class="o">...</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-125">125</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-110" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-110"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-111" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-111"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-112" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-112"></a><span class="sd">    Check if this agent is healthy and ready to process tasks.</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-113" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-113"></a>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-114" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-114"></a><span class="sd">    Returns:</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-115" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-115"></a><span class="sd">        True if healthy, False otherwise.</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-116" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-116"></a>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-117" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-117"></a><span class="sd">    Example:</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-118" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-118"></a><span class="sd">        async def health_check(self) -&gt; bool:</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-119" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-119"></a><span class="sd">            try:</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-120" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-120"></a><span class="sd">                await self.db.ping()</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-121" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-121"></a><span class="sd">                return True</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-122" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-122"></a><span class="sd">            except Exception:</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-123" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-123"></a><span class="sd">                return False</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-124" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-124"></a><span class="sd">    """</span>
+<a id="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-125" name="dynabots_core.protocols.agent.Agent.health_check--source--__codelineno-0-125"></a>    <span class="o">...</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2197,77 +2197,77 @@ return TaskResult.success(
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>packages/core/dynabots_core/protocols/agent.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-73"> 73</a></span>
-<span class="normal"><a href="#__codelineno-0-74"> 74</a></span>
-<span class="normal"><a href="#__codelineno-0-75"> 75</a></span>
-<span class="normal"><a href="#__codelineno-0-76"> 76</a></span>
-<span class="normal"><a href="#__codelineno-0-77"> 77</a></span>
-<span class="normal"><a href="#__codelineno-0-78"> 78</a></span>
-<span class="normal"><a href="#__codelineno-0-79"> 79</a></span>
-<span class="normal"><a href="#__codelineno-0-80"> 80</a></span>
-<span class="normal"><a href="#__codelineno-0-81"> 81</a></span>
-<span class="normal"><a href="#__codelineno-0-82"> 82</a></span>
-<span class="normal"><a href="#__codelineno-0-83"> 83</a></span>
-<span class="normal"><a href="#__codelineno-0-84"> 84</a></span>
-<span class="normal"><a href="#__codelineno-0-85"> 85</a></span>
-<span class="normal"><a href="#__codelineno-0-86"> 86</a></span>
-<span class="normal"><a href="#__codelineno-0-87"> 87</a></span>
-<span class="normal"><a href="#__codelineno-0-88"> 88</a></span>
-<span class="normal"><a href="#__codelineno-0-89"> 89</a></span>
-<span class="normal"><a href="#__codelineno-0-90"> 90</a></span>
-<span class="normal"><a href="#__codelineno-0-91"> 91</a></span>
-<span class="normal"><a href="#__codelineno-0-92"> 92</a></span>
-<span class="normal"><a href="#__codelineno-0-93"> 93</a></span>
-<span class="normal"><a href="#__codelineno-0-94"> 94</a></span>
-<span class="normal"><a href="#__codelineno-0-95"> 95</a></span>
-<span class="normal"><a href="#__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#__codelineno-0-103">103</a></span>
-<span class="normal"><a href="#__codelineno-0-104">104</a></span>
-<span class="normal"><a href="#__codelineno-0-105">105</a></span>
-<span class="normal"><a href="#__codelineno-0-106">106</a></span>
-<span class="normal"><a href="#__codelineno-0-107">107</a></span>
-<span class="normal"><a href="#__codelineno-0-108">108</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-73" name="__codelineno-0-73"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process_task</span><span class="p">(</span>
-<a id="__codelineno-0-74" name="__codelineno-0-74"></a>    <span class="bp">self</span><span class="p">,</span>
-<a id="__codelineno-0-75" name="__codelineno-0-75"></a>    <span class="n">task_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="__codelineno-0-76" name="__codelineno-0-76"></a>    <span class="n">context</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
-<a id="__codelineno-0-77" name="__codelineno-0-77"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"TaskResult"</span><span class="p">:</span>
-<a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="sd">    Smart Mode: Execute a task described in natural language.</span>
-<a id="__codelineno-0-80" name="__codelineno-0-80"></a>
-<a id="__codelineno-0-81" name="__codelineno-0-81"></a><span class="sd">    The agent uses its own LLM and tool schemas to decide how</span>
-<a id="__codelineno-0-82" name="__codelineno-0-82"></a><span class="sd">    to accomplish the task. This is the preferred execution mode.</span>
-<a id="__codelineno-0-83" name="__codelineno-0-83"></a>
-<a id="__codelineno-0-84" name="__codelineno-0-84"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-85" name="__codelineno-0-85"></a><span class="sd">        task_description: Natural language description of what to do.</span>
-<a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="sd">        context: Execution context including:</span>
-<a id="__codelineno-0-87" name="__codelineno-0-87"></a><span class="sd">            - task_id: Unique task identifier</span>
-<a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="sd">            - workflow_id: Parent workflow ID</span>
-<a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="sd">            - parent_results: Results from upstream tasks</span>
-<a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="sd">            - user_context: User information (email, etc.)</span>
-<a id="__codelineno-0-91" name="__codelineno-0-91"></a>
-<a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-93" name="__codelineno-0-93"></a><span class="sd">        TaskResult with the execution outcome.</span>
-<a id="__codelineno-0-94" name="__codelineno-0-94"></a>
-<a id="__codelineno-0-95" name="__codelineno-0-95"></a><span class="sd">    Example:</span>
-<a id="__codelineno-0-96" name="__codelineno-0-96"></a><span class="sd">        async def process_task(self, task_description, context):</span>
-<a id="__codelineno-0-97" name="__codelineno-0-97"></a><span class="sd">            # Use your agent's LLM to understand the task</span>
-<a id="__codelineno-0-98" name="__codelineno-0-98"></a><span class="sd">            plan = await self.llm.plan(task_description, self.tools)</span>
-<a id="__codelineno-0-99" name="__codelineno-0-99"></a>
-<a id="__codelineno-0-100" name="__codelineno-0-100"></a><span class="sd">            # Execute the plan</span>
-<a id="__codelineno-0-101" name="__codelineno-0-101"></a><span class="sd">            result = await self.execute_plan(plan)</span>
-<a id="__codelineno-0-102" name="__codelineno-0-102"></a>
-<a id="__codelineno-0-103" name="__codelineno-0-103"></a><span class="sd">            return TaskResult.success(</span>
-<a id="__codelineno-0-104" name="__codelineno-0-104"></a><span class="sd">                task_id=context["task_id"],</span>
-<a id="__codelineno-0-105" name="__codelineno-0-105"></a><span class="sd">                data=result</span>
-<a id="__codelineno-0-106" name="__codelineno-0-106"></a><span class="sd">            )</span>
-<a id="__codelineno-0-107" name="__codelineno-0-107"></a><span class="sd">    """</span>
-<a id="__codelineno-0-108" name="__codelineno-0-108"></a>    <span class="o">...</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-108">108</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-73" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-73"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process_task</span><span class="p">(</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-74" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-74"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-75" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-75"></a>    <span class="n">task_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-76" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-76"></a>    <span class="n">context</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-77" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-77"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"TaskResult"</span><span class="p">:</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-78" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-78"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-79" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-79"></a><span class="sd">    Smart Mode: Execute a task described in natural language.</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-80" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-80"></a>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-81" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-81"></a><span class="sd">    The agent uses its own LLM and tool schemas to decide how</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-82" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-82"></a><span class="sd">    to accomplish the task. This is the preferred execution mode.</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-83" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-83"></a>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-84" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-84"></a><span class="sd">    Args:</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-85" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-85"></a><span class="sd">        task_description: Natural language description of what to do.</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-86" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-86"></a><span class="sd">        context: Execution context including:</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-87" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-87"></a><span class="sd">            - task_id: Unique task identifier</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-88" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-88"></a><span class="sd">            - workflow_id: Parent workflow ID</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-89" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-89"></a><span class="sd">            - parent_results: Results from upstream tasks</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-90" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-90"></a><span class="sd">            - user_context: User information (email, etc.)</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-91" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-91"></a>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-92" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-92"></a><span class="sd">    Returns:</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-93" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-93"></a><span class="sd">        TaskResult with the execution outcome.</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-94" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-94"></a>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-95" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-95"></a><span class="sd">    Example:</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-96" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-96"></a><span class="sd">        async def process_task(self, task_description, context):</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-97" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-97"></a><span class="sd">            # Use your agent's LLM to understand the task</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-98" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-98"></a><span class="sd">            plan = await self.llm.plan(task_description, self.tools)</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-99" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-99"></a>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-100" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-100"></a><span class="sd">            # Execute the plan</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-101" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-101"></a><span class="sd">            result = await self.execute_plan(plan)</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-102" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-102"></a>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-103" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-103"></a><span class="sd">            return TaskResult.success(</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-104" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-104"></a><span class="sd">                task_id=context["task_id"],</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-105" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-105"></a><span class="sd">                data=result</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-106" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-106"></a><span class="sd">            )</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-107" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-107"></a><span class="sd">    """</span>
+<a id="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-108" name="dynabots_core.protocols.agent.Agent.process_task--source--__codelineno-0-108"></a>    <span class="o">...</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2670,10 +2670,10 @@ return TaskResult.success(
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
