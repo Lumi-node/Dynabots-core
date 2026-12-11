@@ -21,13 +21,13 @@ named `dynabots-orc`. It is not on PyPI. It is the engine as it was in ORC's fir
 it lacks ORC's themed API and the later fix that keeps the leader on a tie. For ORC, install
 `orc-arena`.
 
-**Status:** version 0.1.1. ORC is the only orchestrator built on these protocols; the other
+**Status:** version 0.1.1. ORC is the only published orchestrator built on these protocols; the other
 orchestrators named in the documentation's roadmap have not been written.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/layers-dark.svg">
-    <img src="docs/assets/figures/layers-light.svg" alt="Your application sends a task to an orchestrator. The one that exists is ORC's Arena, from the orc-arena package; other orchestrators are planned and not built. The orchestrator works only through the dynabots-core protocols: it calls an agent's process_task and a judge's evaluate. An agent returns a TaskResult and can use an LLMProvider and tools. The Ollama, OpenAI and Anthropic providers implement LLMProvider." width="760">
+    <img src="docs/assets/figures/layers-light.svg" alt="Your application sends a task to an orchestrator. The published one is ORC's Arena, from the orc-arena package; other orchestrators are planned and not built. The orchestrator works only through the dynabots-core protocols: it calls an agent's process_task and a judge's evaluate. An agent returns a TaskResult and can use an LLMProvider and tools. The Ollama, OpenAI and Anthropic providers implement LLMProvider." width="760">
   </picture>
 </p>
 

@@ -12,10 +12,10 @@ OUT = HERE.parent
 
 
 def layers() -> Fig:
-    """What exists: an orchestrator on top, the protocols in this package, the providers."""
+    """What is published: an orchestrator on top, the protocols in this package, the providers."""
     f = Fig(
         760, 392,
-        "Your application sends a task to an orchestrator. The one that exists is ORC's "
+        "Your application sends a task to an orchestrator. The published one is ORC's "
         "Arena, from the orc-arena package; other orchestrators are planned and not built. "
         "The orchestrator works only through the dynabots-core protocols: it calls an "
         "agent's process_task and a judge's evaluate. An agent returns a TaskResult and can "
