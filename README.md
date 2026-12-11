@@ -1,174 +1,239 @@
-# DynaBots
+# dynabots-core
 
-**A family of multi-agent orchestration frameworks for Python.**
+dynabots-core is a small Python package of shared interfaces for AI agent systems: protocols
+for agents, judges, tools and model providers, a `TaskResult` type, and adapters for Ollama,
+OpenAI and Anthropic, with no required dependencies.
 
-DynaBots provides multiple orchestration philosophies for coordinating AI agents, each as an independent, installable package sharing a common protocol foundation.
+<p align="center">
+  <a href="https://pypi.org/project/dynabots-core/"><img src="https://img.shields.io/pypi/v/dynabots-core" alt="PyPI version"></a>
+  <a href="https://github.com/Lumi-node/Dynabots-core/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Lumi-node/Dynabots-core/ci.yml?branch=main&label=CI" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Lumi-node/Dynabots-core" alt="License"></a>
+  <a href="https://pypi.org/project/dynabots-core/"><img src="https://img.shields.io/pypi/pyversions/dynabots-core" alt="Python versions"></a>
+</p>
 
-## Packages
+| You want | Install | Source |
+|---|---|---|
+| The shared interfaces, to write agents, judges, tools or model providers | `pip install dynabots-core` | this repository, [`packages/core`](packages/core/) |
+| ORC: agents that compete to handle each kind of task | `pip install orc-arena` (brings dynabots-core with it) | [Lumi-node/ORC](https://github.com/Lumi-node/ORC) |
 
-| Package | Install | Philosophy |
-|---------|---------|------------|
-| [**dynabots-core**](packages/core/) | `pip install dynabots-core` | Zero-dependency protocols, LLM providers, and shared primitives |
-| [**dynabots-orc**](packages/orc/) | `pip install dynabots-orc` | Brutalist hierarchy — agents earn leadership through competition |
+This repository also holds [`packages/orc`](packages/orc/), an earlier copy of the ORC engine
+named `dynabots-orc`. It is not on PyPI. It is the engine as it was in ORC's first commit:
+it lacks ORC's themed API and the later fix that keeps the leader on a tie. For ORC, install
+`orc-arena`.
 
-## Quick Start
+**Status:** version 0.1.1. ORC is the only orchestrator built on these protocols; the other
+orchestrators named in the documentation's roadmap have not been written.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/layers-dark.svg">
+    <img src="docs/assets/figures/layers-light.svg" alt="Your application sends a task to an orchestrator. The one that exists is ORC's Arena, from the orc-arena package; other orchestrators are planned and not built. The orchestrator works only through the dynabots-core protocols: it calls an agent's process_task and a judge's evaluate. An agent returns a TaskResult and can use an LLMProvider and tools. The Ollama, OpenAI and Anthropic providers implement LLMProvider." width="760">
+  </picture>
+</p>
+
+Agent systems need the same few pieces again and again: a way to hand an agent a task, a
+result the caller can act on, a way to compare two results, and a way to call a model.
+dynabots-core defines each as a Python protocol. A protocol is checked by shape: any class
+with the right attributes and methods qualifies, without inheriting from anything. Code
+written against the protocols, such as ORC's Arena, then works with any agent, judge or model
+provider that has that shape. The package is interfaces and adapters only; there are no
+measurements here.
+
+## Try it
 
 ```bash
-pip install dynabots-core dynabots-orc
+pip install dynabots-core
 ```
 
-### Define an Agent
-
-```python
-from dynabots_core import Agent, TaskResult
-
-class DataAgent:
-    @property
-    def name(self) -> str:
-        return "DataAgent"
-
-    @property
-    def capabilities(self) -> list[str]:
-        return ["fetch_data", "analyze"]
-
-    @property
-    def domains(self) -> list[str]:
-        return ["data", "analytics"]
-
-    async def process_task(self, task: str, context: dict) -> TaskResult:
-        result = await self.do_work(task)
-        return TaskResult.success(task_id=context["task_id"], data=result)
-```
-
-### Run a Competitive Arena (ORC!!)
-
-Agents compete for domain leadership. The best agent leads until challenged.
+Python 3.10 or later. An agent is any class with a `name`, a list of `capabilities`, and
+`process_task` and `health_check` methods:
 
 ```python
 import asyncio
-from dynabots_orc import Arena, ArenaConfig, MetricsJudge
 
-arena = Arena(
-    agents=[DataAgent(), AnalyticsAgent(), ReportAgent()],
-    judge=MetricsJudge(),
-    config=ArenaConfig(challenge_probability=0.3),
-    on_succession=lambda old, new, d: print(f"{new} defeats {old} for '{d}'!"),
-)
+from dynabots_core import Agent, TaskResult
 
-result = await arena.process("Analyze Q4 sales data")
-print(f"Winner: {result.winner}")
+
+class WordCounter:
+    name = "WordCounter"
+    capabilities = ["count_words"]
+
+    async def process_task(self, task_description, context):
+        words = len(task_description.split())
+        return TaskResult.success(task_id=context["task_id"], data={"words": words})
+
+    async def health_check(self):
+        return True
+
+
+agent = WordCounter()
+print(isinstance(agent, Agent))  # the protocol is checked by shape, not by inheritance
+
+result = asyncio.run(agent.process_task("count the words in this task", {"task_id": "t1"}))
+print(result.outcome, result.data)
 ```
 
-### Use Any LLM Provider
+It prints:
+
+```text
+True
+TaskOutcome.SUCCESS {'words': 6}
+```
+
+`isinstance` checks only that the attributes exist, not their signatures. The same object can
+be handed to an orchestrator. With ORC installed (`pip install orc-arena`):
 
 ```python
-from dynabots_core.providers import OllamaProvider, OpenAIProvider, AnthropicProvider
+from orc import Arena, MetricsJudge
 
-# Local (Ollama)
-llm = OllamaProvider(model="qwen2.5:7b")
+arena = Arena(agents=[WordCounter()], judge=MetricsJudge())
+result = asyncio.run(arena.process("count the words in this task", domain="count_words"))
+print(result.winner, result.data)  # WordCounter {'words': 6}
+```
 
-# OpenAI
-from openai import AsyncOpenAI
-llm = OpenAIProvider(AsyncOpenAI(), model="gpt-4o")
+ORC uses an agent's `domains` to decide which agents compete for a task, and falls back to its
+`capabilities`, as here. The [ORC README](https://github.com/Lumi-node/ORC#readme) shows two
+agents competing.
 
-# Anthropic
+## How it works
+
+### The protocols
+
+| Protocol | What a class must provide | Who calls it |
+|---|---|---|
+| `Agent` | `name`, `capabilities`, `async process_task(task_description, context) -> TaskResult`, `async health_check() -> bool`; optionally `domains` | An orchestrator, such as ORC's Arena |
+| `Judge` | `async evaluate(task, submissions) -> Verdict`. Each `Submission` holds `agent`, `result`, `latency_ms`, `cost` | An orchestrator comparing two attempts; ORC ships `MetricsJudge`, `LLMJudge`, `ConsensusJudge` |
+| `LLMProvider` | `async complete(messages, temperature=0.1, max_tokens=2000, json_mode=False, tools=None) -> LLMResponse` | Agents and judges that call a model |
+| `Tool` | `name`, `description`, `parameters_schema` (JSON Schema), `async execute(**kwargs)` | Agents; `tool_to_openai_format` and `tool_to_anthropic_format` convert a tool for those APIs |
+
+A `Verdict` has `winner` (an agent name, or `"tie"`), `reasoning`, `scores`, `confidence` and
+`metadata`. `LLMMessage` and `LLMResponse` are the message and reply types of `LLMProvider`.
+
+The package also defines protocols that nothing in these repositories implements yet:
+storage (`ExecutionStore`, `AuditStore`, `CacheStore`, `ReputationStore`), swarm
+(`SwarmParticipant`, `SwarmMessageBus`) and deployment runtimes (`DeploymentRuntime` and
+related types, in `dynabots_core.protocols`). ORC's Arena accepts a `ReputationStore`.
+
+### TaskResult
+
+`TaskResult` is an immutable record of one task's outcome. It tells the caller whether work
+that depends on the task should go ahead (`should_continue`).
+
+```python
+from dynabots_core import TaskResult
+
+result = TaskResult.success(task_id="t1", data={"count": 42})
+result = TaskResult.no_action_needed(task_id="t1", reason="Already up to date")
+result = TaskResult.failure(task_id="t1", error="Connection failed")
+```
+
+| Constructor | `outcome` | `should_continue` |
+|---|---|---|
+| `TaskResult.success(task_id, data)` | `SUCCESS` | `True` |
+| `TaskResult.partial(task_id, data, reason)` | `PARTIAL` | `True` |
+| `TaskResult.no_action_needed(task_id, reason)` | `NO_ACTION_NEEDED` | `False` |
+| `TaskResult.skipped(task_id, reason)` | `SKIPPED` | `False` |
+| `TaskResult.failure(task_id, error)` | `FAILURE` | `False` |
+
+Each also takes `metadata`, and all but `skipped` take `duration_ms`. Properties
+`is_success`, `is_failure`, `is_skipped`, `is_no_action_needed` and `is_actionable` read the
+outcome; `to_dict()` and `from_dict()` convert it.
+
+### Model providers
+
+Each provider implements `LLMProvider` for one service. The OpenAI and Anthropic providers take
+a client object you create; the Ollama provider creates its own.
+
+```python
+import asyncio
+
 from anthropic import AsyncAnthropic
-llm = AnthropicProvider(AsyncAnthropic(), model="claude-sonnet-4-20250514")
+from openai import AsyncOpenAI
+
+from dynabots_core import LLMMessage
+from dynabots_core.providers import AnthropicProvider, OllamaProvider, OpenAIProvider
+
+local = OllamaProvider(model="qwen2.5:7b")  # any model pulled with `ollama pull`
+openai = OpenAIProvider(AsyncOpenAI(), model="gpt-4o")
+claude = AnthropicProvider(AsyncAnthropic(), model="<a current Claude model ID>")
+
+
+async def main():
+    reply = await local.complete([
+        LLMMessage(role="system", content="You are a helpful assistant."),
+        LLMMessage(role="user", content="What is 2 + 2?"),
+    ])
+    print(reply.content)
+
+
+asyncio.run(main())
 ```
 
-## Architecture
+| Provider | Arguments | Default `model` in the code | Needs |
+|---|---|---|---|
+| `OllamaProvider` | `model`, `host=None`, `options=None` | `qwen2.5:72b` | `pip install "dynabots-core[ollama]"` and an Ollama server (default `http://localhost:11434`) |
+| `OpenAIProvider` | `client`, `model` | `gpt-4o` | An `AsyncOpenAI` or `AsyncAzureOpenAI` client; `pip install "dynabots-core[openai]"` |
+| `AnthropicProvider` | `client`, `model`, `max_tokens=4096` | `claude-3-5-sonnet-20241022`, retired by Anthropic in October 2025: pass `model=` | An `AsyncAnthropic` client; `pip install "dynabots-core[anthropic]"` |
 
-```
-┌─────────────────────────────────────────────┐
-│              Your Application               │
-└─────────────────────────────────────────────┘
-                      │
-         ┌────────────┼────────────┐
-         ▼            ▼            ▼
-   ┌──────────┐ ┌──────────┐ ┌──────────┐
-   │  ORC!!   │ │ [Future] │ │ [Future] │
-   │  Arena   │ │  DAG     │ │  Swarm   │
-   └────┬─────┘ └────┬─────┘ └────┬─────┘
-        └─────────────┼────────────┘
-                      ▼
-           ┌─────────────────────┐
-           │   dynabots-core     │
-           │  Protocols & Types  │
-           └──────────┬──────────┘
-                      │
-        ┌─────────────┼─────────────┐
-        ▼             ▼             ▼
-   ┌─────────┐  ┌──────────┐  ┌──────────┐
-   │ Ollama  │  │  OpenAI  │  │Anthropic │
-   └─────────┘  └──────────┘  └──────────┘
-```
+`OllamaProvider` also has `list_models()` and `pull_model(model)`.
 
-## Core Concepts
+## Reference
 
-### dynabots-core
-
-Zero-dependency protocol foundation. Define agents, LLM providers, judges, and tools using Python protocols:
-
-- **Agent** — `process_task(task, context) -> TaskResult`
-- **LLMProvider** — Unified interface for OpenAI, Anthropic, Ollama
-- **Judge** — `evaluate(task, submissions) -> Verdict`
-- **Tool** — JSON-schema function definitions
-- **TaskResult** — Immutable outcome with success/failure/skip semantics
-
-### dynabots-orc (ORC!!)
-
-Competitive orchestration where leadership is earned, not assigned:
-
-- **Arena** — Manages competition between agents
-- **Warlord** — Current leader for a domain
-- **Trial** — Head-to-head task execution judged by a Judge
-- **Succession** — Winner becomes the new Warlord
-- **Reputation** — Scores track agent performance over time
-- **Strategies** — AlwaysChallenge, ReputationBased, Cooldown, Specialist
-
-## Project Structure
-
-```
-Dynabots/
-├── packages/
-│   ├── core/                    # dynabots-core (pip install dynabots-core)
-│   │   ├── dynabots_core/
-│   │   │   ├── protocols/       # Agent, LLM, Judge, Tool, Storage
-│   │   │   ├── providers/       # OpenAI, Anthropic, Ollama
-│   │   │   └── value_objects/   # TaskResult
-│   │   └── tests/
-│   ├── orc/                     # dynabots-orc (pip install dynabots-orc)
-│   │   ├── dynabots_orc/
-│   │   │   ├── arena/           # Arena, Trial
-│   │   │   ├── judges/          # LLMJudge, MetricsJudge, ConsensusJudge
-│   │   │   └── strategies/      # Challenge strategies
-│   │   └── tests/
-│   └── examples/                # Runnable examples
-└── examples/
-    └── enterprise-automation/   # 5-agent, 264-tool demo
-```
-
-## Development
+### Install
 
 ```bash
-git clone https://github.com/Lumi-node/Dynabots.git
-cd Dynabots
+pip install dynabots-core                # no dependencies
+pip install "dynabots-core[ollama]"      # with the Ollama client
+pip install "dynabots-core[openai]"      # with the OpenAI SDK
+pip install "dynabots-core[anthropic]"   # with the Anthropic SDK
+pip install "dynabots-core[all]"         # all three
+```
 
-# Install in development mode
+The import name is `dynabots_core`.
+
+### Examples
+
+The scripts in [`packages/examples`](packages/examples/) use a local Ollama server where they
+can.
+
+| File | What it shows |
+|---|---|
+| [`simple_agent_example.py`](packages/examples/simple_agent_example.py) | An agent that answers questions about a small in-memory employee list. It asks an Ollama model when the `ollama` package is installed, and matches keywords otherwise. |
+| [`core_providers_example.py`](packages/examples/core_providers_example.py) | One prompt through Ollama, then OpenAI and Anthropic when their API keys are set, then Ollama's JSON mode. Its Anthropic model ID, `claude-3-haiku-20240307`, has been retired. |
+| [`orc_arena_example.py`](packages/examples/orc_arena_example.py) | Three agents in the `dynabots_orc` Arena, judged by an `LLMJudge` on Ollama, or by a stand-in judge that prefers the faster agent when the `ollama` package is missing. Needs `packages/orc` installed from source. |
+
+### Development
+
+```bash
+git clone https://github.com/Lumi-node/Dynabots-core.git
+cd Dynabots-core
+
 pip install -e "packages/core[dev]"
 pip install -e "packages/orc[dev]"
 
-# Run tests
 pytest packages/core/tests/ packages/orc/tests/ -v
-
-# Run examples
-python packages/examples/orc_arena_example.py
 ```
 
-## License
+### Repository layout
 
-Apache 2.0 - See [LICENSE](LICENSE) for details.
+```text
+packages/
+  core/                dynabots-core, the package on PyPI
+    dynabots_core/
+      protocols/       Agent, Judge, LLMProvider, Tool; storage, swarm, runtime
+      providers/       OllamaProvider, OpenAIProvider, AnthropicProvider
+      value_objects/   TaskResult
+      tools/           tool format helpers
+    tests/
+  orc/                 dynabots-orc, an earlier copy of the ORC engine; not on PyPI
+  examples/            runnable examples
+docs/                  documentation site source; figure sources in docs/assets/figures/src
+```
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
