@@ -1084,63 +1084,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#recommended-models" class="md-nav__link">
+  <a href="#model-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended Models
+        Model Names
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Recommended Models">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#for-agents-best-overall" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        For Agents (Best Overall)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#for-code" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        For Code
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fast-cheap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fast &amp; Cheap
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#long-context" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Long Context
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1691,7 +1641,7 @@
   <span class="md-ellipsis">
     
   
-    Roadmap
+    Ideas
   
 
     
@@ -1911,63 +1861,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#recommended-models" class="md-nav__link">
+  <a href="#model-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended Models
+        Model Names
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Recommended Models">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#for-agents-best-overall" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        For Agents (Best Overall)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#for-code" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        For Code
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#fast-cheap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fast &amp; Cheap
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#long-context" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Long Context
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2286,7 +2186,7 @@
 
 
 <h1 id="ollama-provider">Ollama Provider<a class="headerlink" href="#ollama-provider" title="Permanent link">&para;</a></h1>
-<p>Local LLMs using Ollama. Best for development and privacy-sensitive workloads.</p>
+<p>Adapter for models served by a local or remote Ollama server.</p>
 <hr />
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Install ollama Python package</span>
@@ -2406,28 +2306,10 @@
 <a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tool: </span><span class="si">{</span><span class="n">call</span><span class="p">[</span><span class="s1">'function'</span><span class="p">][</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <hr />
-<h2 id="recommended-models">Recommended Models<a class="headerlink" href="#recommended-models" title="Permanent link">&para;</a></h2>
-<h3 id="for-agents-best-overall">For Agents (Best Overall)<a class="headerlink" href="#for-agents-best-overall" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>qwen2.5:72b</strong> - Excellent reasoning, tool use, code</li>
-<li><strong>qwen2.5:7b</strong> - Smaller, faster (testing)</li>
-<li><strong>llama3.1:70b</strong> - Strong reasoning, good tool use</li>
-</ul>
-<h3 id="for-code">For Code<a class="headerlink" href="#for-code" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>codellama:70b</strong> - Best for code generation</li>
-<li><strong>qwen2.5:72b</strong> - Also very good for code</li>
-</ul>
-<h3 id="fast-cheap">Fast &amp; Cheap<a class="headerlink" href="#fast-cheap" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>mixtral:8x22b</strong> - Fast, good quality</li>
-<li><strong>neural-chat:7b</strong> - Very fast, decent quality</li>
-</ul>
-<h3 id="long-context">Long Context<a class="headerlink" href="#long-context" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>qwen2.5:72b</strong> - Handles 8K+ context</li>
-<li><strong>llama3.1:70b</strong> - 8K context</li>
-</ul>
+<h2 id="model-names">Model Names<a class="headerlink" href="#model-names" title="Permanent link">&para;</a></h2>
+<p><code>OllamaProvider</code> defaults to <code>qwen2.5:72b</code>; the examples use <code>qwen2.5:7b</code>. Any model pulled
+with <code>ollama pull</code> can be passed as <code>model=</code>. No comparison of models was run for this
+documentation. Whether a model supports tool calls depends on the model.</p>
 <hr />
 <h2 id="performance-tuning">Performance Tuning<a class="headerlink" href="#performance-tuning" title="Permanent link">&para;</a></h2>
 <h3 id="gpu-usage">GPU Usage<a class="headerlink" href="#gpu-usage" title="Permanent link">&para;</a></h3>
@@ -2451,9 +2333,9 @@
 <h3 id="batch-processing">Batch Processing<a class="headerlink" href="#batch-processing" title="Permanent link">&para;</a></h3>
 <p>For multiple requests:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Ollama keeps model in memory after first use</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">response1</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages1</span><span class="p">)</span>  <span class="c1"># Slow (load model)</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">response2</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages2</span><span class="p">)</span>  <span class="c1"># Fast (model cached)</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">response3</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages3</span><span class="p">)</span>  <span class="c1"># Fast</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">response1</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages1</span><span class="p">)</span>  <span class="c1"># The server loads the model</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">response2</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages2</span><span class="p">)</span>  <span class="c1"># The model is normally still loaded</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">response3</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages3</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h2 id="protocol-definition">Protocol Definition<a class="headerlink" href="#protocol-definition" title="Permanent link">&para;</a></h2>

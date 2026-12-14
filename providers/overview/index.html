@@ -1025,7 +1025,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Cost Considerations">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment Setup">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1052,56 +1063,6 @@
         
           <li class="md-nav__item">
   <a href="#anthropic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Anthropic
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#environment-setup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Setup
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Environment Setup">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ollama_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ollama
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openai_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        OpenAI
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#anthropic_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Anthropic
@@ -1441,7 +1402,7 @@
   <span class="md-ellipsis">
     
   
-    Roadmap
+    Ideas
   
 
     
@@ -1630,7 +1591,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Cost Considerations">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment Setup">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1657,56 +1629,6 @@
         
           <li class="md-nav__item">
   <a href="#anthropic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Anthropic
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#environment-setup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Setup
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Environment Setup">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ollama_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ollama
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openai_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        OpenAI
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#anthropic_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Anthropic
@@ -1793,44 +1715,32 @@
 <thead>
 <tr>
 <th>Provider</th>
-<th>Cost</th>
-<th>Setup</th>
-<th>Latency</th>
-<th>Customization</th>
-<th>Best For</th>
+<th>Runs</th>
+<th>Needs</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Ollama</strong></td>
-<td>Free</td>
-<td>Self-hosted</td>
-<td>Low (local)</td>
-<td>Full control</td>
-<td>Development, local testing, privacy</td>
+<td>On your machine or an Ollama server</td>
+<td><code>ollama</code> package and a running server</td>
 </tr>
 <tr>
 <td><strong>OpenAI</strong></td>
-<td>$$$</td>
-<td>Cloud API</td>
-<td>~1s</td>
-<td>Limited</td>
-<td>Production, advanced models</td>
+<td>OpenAI's API, or Azure OpenAI</td>
+<td><code>openai</code> package and an API key</td>
 </tr>
 <tr>
 <td><strong>Anthropic</strong></td>
-<td>$$$</td>
-<td>Cloud API</td>
-<td>~1-2s</td>
-<td>Limited</td>
-<td>Constitutional AI, long context</td>
+<td>Anthropic's API</td>
+<td><code>anthropic</code> package and an API key</td>
 </tr>
 </tbody>
 </table>
+<p>No latency or cost figures are listed: none were measured for this package.</p>
 <hr />
 <h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <h3 id="ollama-local">Ollama (Local)<a class="headerlink" href="#ollama-local" title="Permanent link">&para;</a></h3>
-<p>Best for development and testing.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Install Ollama</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://ollama.ai/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -1847,7 +1757,6 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">([</span><span class="o">...</span><span class="p">])</span>
 </code></pre></div>
 <h3 id="openai-cloud">OpenAI (Cloud)<a class="headerlink" href="#openai-cloud" title="Permanent link">&para;</a></h3>
-<p>Production-ready, highest capabilities.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>dynabots-core<span class="o">[</span>openai<span class="o">]</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
 </code></pre></div>
@@ -1859,7 +1768,6 @@
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">([</span><span class="o">...</span><span class="p">])</span>
 </code></pre></div>
 <h3 id="anthropic-cloud">Anthropic (Cloud)<a class="headerlink" href="#anthropic-cloud" title="Permanent link">&para;</a></h3>
-<p>Good for long-context and constitutional AI.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span>dynabots-core<span class="o">[</span>anthropic<span class="o">]</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">"sk-ant-..."</span>
 </code></pre></div>
@@ -1867,11 +1775,12 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnthropicProvider</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">client</span> <span class="o">=</span> <span class="n">AsyncAnthropic</span><span class="p">()</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">AnthropicProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"claude-3-5-sonnet-20241022"</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">AnthropicProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">)</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">([</span><span class="o">...</span><span class="p">])</span>
 </code></pre></div>
 <hr />
 <h2 id="feature-matrix">Feature Matrix<a class="headerlink" href="#feature-matrix" title="Permanent link">&para;</a></h2>
+<p>What the adapters pass through, read from the code in <code>packages/core/dynabots_core/providers/</code>:</p>
 <table>
 <thead>
 <tr>
@@ -1883,78 +1792,62 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Temperature</strong></td>
+<td>Temperature</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes, except models that reject it (see <a href="../anthropic/">Anthropic</a>)</td>
+</tr>
+<tr>
+<td>JSON mode</td>
+<td><code>format="json"</code></td>
+<td><code>response_format</code> JSON object</td>
+<td>No: appends "Respond with valid JSON only." to the system prompt</td>
+</tr>
+<tr>
+<td>Tool calling</td>
+<td>Yes, model-dependent</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Usage counts</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td><strong>JSON Mode</strong></td>
-<td>Yes</td>
-<td>Yes</td>
-<td>No*</td>
-</tr>
-<tr>
-<td><strong>Tool Calling</strong></td>
-<td>Yes*</td>
-<td>Yes</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td><strong>Token Counting</strong></td>
-<td>No</td>
-<td>No</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td><strong>Vision</strong></td>
-<td>Some models</td>
-<td>Yes</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td><strong>Streaming</strong></td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td><strong>Local</strong></td>
-<td>Yes</td>
-<td>No</td>
-<td>No</td>
-</tr>
-<tr>
-<td><strong>Free</strong></td>
-<td>Yes</td>
-<td>No</td>
-<td>No</td>
+<td>Streaming, images</td>
+<td>Not exposed</td>
+<td>Not exposed</td>
+<td>Not exposed</td>
 </tr>
 </tbody>
 </table>
-<p>* Partial support, model-dependent</p>
 <hr />
 <h2 id="model-recommendations">Model Recommendations<a class="headerlink" href="#model-recommendations" title="Permanent link">&para;</a></h2>
 <h3 id="ollama-models-local">Ollama Models (Local)<a class="headerlink" href="#ollama-models-local" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>qwen2.5:72b</strong> - Best overall for agent reasoning and tool use</li>
-<li><strong>llama3.1:70b</strong> - Strong reasoning, good tool use</li>
-<li><strong>mixtral:8x22b</strong> - Fast, good balance</li>
-<li><strong>codellama:70b</strong> - Code generation</li>
+<li><strong>qwen2.5:72b</strong> - The provider's default</li>
+<li><strong>qwen2.5:7b</strong> - A small model, used in the examples</li>
+<li><strong>llama3.1:70b</strong></li>
+<li><strong>mixtral:8x22b</strong></li>
+<li><strong>codellama:70b</strong></li>
 </ul>
-<p>Start with <strong>qwen2.5:7b</strong> for testing (small, fast).</p>
+<p>No comparison of these models was run for this documentation. Any model pulled with
+<code>ollama pull</code> works.</p>
 <h3 id="openai-models-cloud">OpenAI Models (Cloud)<a class="headerlink" href="#openai-models-cloud" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>gpt-4o</strong> - Most capable, recommended</li>
-<li><strong>gpt-4o-mini</strong> - Cheaper, still strong</li>
+<li><strong>gpt-4o</strong> - The provider's default</li>
+<li><strong>gpt-4o-mini</strong> - Lower price</li>
 <li><strong>gpt-3.5-turbo</strong> - Legacy, not recommended</li>
 </ul>
 <h3 id="anthropic-models-cloud">Anthropic Models (Cloud)<a class="headerlink" href="#anthropic-models-cloud" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>claude-3-5-sonnet-20241022</strong> - Best overall</li>
-<li><strong>claude-3-haiku-20240307</strong> - Cheaper, lighter</li>
-<li><strong>claude-3-opus-20240229</strong> - Most powerful, expensive</li>
+<li><strong>claude-opus-5-5</strong> - The provider's default</li>
+<li><strong>claude-sonnet-5-5</strong> - Lower price than Opus</li>
+<li><strong>claude-haiku-5-5</strong> - Lowest price of the three</li>
 </ul>
+<p>Model IDs are retired over time. The current list is in Anthropic's model documentation.</p>
 <hr />
 <h2 id="switching-providers">Switching Providers<a class="headerlink" href="#switching-providers" title="Permanent link">&para;</a></h2>
 <p>One of the key benefits of protocols: swap providers without changing agent code.</p>
@@ -1977,29 +1870,12 @@
 </code></pre></div>
 <hr />
 <h2 id="cost-considerations">Cost Considerations<a class="headerlink" href="#cost-considerations" title="Permanent link">&para;</a></h2>
-<h3 id="ollama">Ollama<a class="headerlink" href="#ollama" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Cost</strong>: Free (hardware only)</li>
-<li><strong>Best for</strong>: Development, prototyping, local use cases</li>
-<li><strong>Trade-off</strong>: Lower model quality, requires GPU/CPU</li>
-</ul>
-<h3 id="openai">OpenAI<a class="headerlink" href="#openai" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Input cost</strong>: $0.03 per 1M tokens (GPT-4o)</li>
-<li><strong>Output cost</strong>: $0.06 per 1M tokens (GPT-4o)</li>
-<li><strong>Best for</strong>: Production, where quality matters</li>
-<li><strong>Trade-off</strong>: API costs scale with usage</li>
-</ul>
-<h3 id="anthropic">Anthropic<a class="headerlink" href="#anthropic" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Input cost</strong>: $0.003 per 1M tokens (Claude 3.5 Sonnet)</li>
-<li><strong>Output cost</strong>: $0.015 per 1M tokens</li>
-<li><strong>Best for</strong>: Long-context applications</li>
-<li><strong>Trade-off</strong>: Slightly different API patterns</li>
-</ul>
+<p>Ollama costs only your hardware. OpenAI and Anthropic bill per token; see their pricing
+pages. Every response carries <code>usage</code> token counts (<code>prompt_tokens</code>, <code>completion_tokens</code>,
+<code>total_tokens</code>) that you can multiply by the current price.</p>
 <hr />
 <h2 id="environment-setup">Environment Setup<a class="headerlink" href="#environment-setup" title="Permanent link">&para;</a></h2>
-<h3 id="ollama_1">Ollama<a class="headerlink" href="#ollama_1" title="Permanent link">&para;</a></h3>
+<h3 id="ollama">Ollama<a class="headerlink" href="#ollama" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Download from https://ollama.ai</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># Extract and run:</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ollama<span class="w"> </span>serve
@@ -2007,14 +1883,14 @@
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Test</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>curl<span class="w"> </span>http://localhost:11434
 </code></pre></div>
-<h3 id="openai_1">OpenAI<a class="headerlink" href="#openai_1" title="Permanent link">&para;</a></h3>
+<h3 id="openai">OpenAI<a class="headerlink" href="#openai" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Set API key</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># Test</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from openai import AsyncOpenAI; print('OK')"</span>
 </code></pre></div>
-<h3 id="anthropic_1">Anthropic<a class="headerlink" href="#anthropic_1" title="Permanent link">&para;</a></h3>
+<h3 id="anthropic">Anthropic<a class="headerlink" href="#anthropic" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Set API key</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">"sk-ant-..."</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>

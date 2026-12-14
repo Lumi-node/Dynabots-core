@@ -637,21 +637,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#orc-arena" class="md-nav__link">
+  <a href="#orc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ORC Arena
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#future-packages" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Future Packages
+        ORC
       
     </span>
   </a>
@@ -1397,7 +1386,7 @@
   <span class="md-ellipsis">
     
   
-    Roadmap
+    Ideas
   
 
     
@@ -1540,21 +1529,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#orc-arena" class="md-nav__link">
+  <a href="#orc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ORC Arena
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#future-packages" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Future Packages
+        ORC
       
     </span>
   </a>
@@ -1724,8 +1702,8 @@
 <hr />
 <h2 id="development-install">Development Install<a class="headerlink" href="#development-install" title="Permanent link">&para;</a></h2>
 <p>Clone the repository and install in editable mode:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Lumi-node/Dynabots.git
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>Dynabots
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Lumi-node/Dynabots-core.git
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>Dynabots-core
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Install core in development mode</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">"packages/core[dev]"</span>
@@ -1735,19 +1713,13 @@
 </code></pre></div>
 <hr />
 <h2 id="orchestration-packages">Orchestration Packages<a class="headerlink" href="#orchestration-packages" title="Permanent link">&para;</a></h2>
-<h3 id="orc-arena">ORC Arena<a class="headerlink" href="#orc-arena" title="Permanent link">&para;</a></h3>
-<p>For competitive agent orchestration:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pip<span class="w"> </span>install<span class="w"> </span>dynabots-orc
+<h3 id="orc">ORC<a class="headerlink" href="#orc" title="Permanent link">&para;</a></h3>
+<p>For agents that compete for each kind of task:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pip<span class="w"> </span>install<span class="w"> </span>orc-arena
 </code></pre></div>
-<h3 id="future-packages">Future Packages<a class="headerlink" href="#future-packages" title="Permanent link">&para;</a></h3>
-<p>More orchestration philosophies coming soon:</p>
-<ul>
-<li><strong>SAO</strong>: Survival RL / Curriculum Learning</li>
-<li><strong>HIVE</strong>: Swarm Intelligence</li>
-<li><strong>FORGE</strong>: Adversarial Refinement</li>
-<li><strong>HEIST</strong>: Adaptive Workflows</li>
-</ul>
-<p>All built on the <code>dynabots-core</code> foundation.</p>
+<p>The import name is <code>orc</code>. <code>orc-arena</code> brings <code>dynabots-core</code> with it. This repository also
+holds <code>packages/orc</code>, an earlier copy of the engine named <code>dynabots-orc</code>; it is not on PyPI.</p>
+<p>Other orchestration ideas are on the <a href="../../ecosystem/roadmap/">Ideas</a> page. None is built.</p>
 <hr />
 <h2 id="environment-setup">Environment Setup<a class="headerlink" href="#environment-setup" title="Permanent link">&para;</a></h2>
 <h3 id="ollama">Ollama<a class="headerlink" href="#ollama" title="Permanent link">&para;</a></h3>

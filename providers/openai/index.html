@@ -1112,17 +1112,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#model-comparison" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Model Comparison
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1564,7 +1553,7 @@
   <span class="md-ellipsis">
     
   
-    Roadmap
+    Ideas
   
 
     
@@ -1778,17 +1767,6 @@
     <span class="md-ellipsis">
       
         Recommended Models
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#model-comparison" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Model Comparison
       
     </span>
   </a>
@@ -2136,8 +2114,8 @@
 <h2 id="model-selection">Model Selection<a class="headerlink" href="#model-selection" title="Permanent link">&para;</a></h2>
 <h3 id="recommended-models">Recommended Models<a class="headerlink" href="#recommended-models" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>gpt-4o</strong> - Most capable, recommended for production</li>
-<li><strong>gpt-4o-mini</strong> - Cheaper, still very capable</li>
+<li><strong>gpt-4o</strong> - The provider's default</li>
+<li><strong>gpt-4o-mini</strong> - Lower price</li>
 <li><strong>gpt-3.5-turbo</strong> - Older, not recommended for new projects</li>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Production</span>
@@ -2146,41 +2124,10 @@
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Cost-conscious</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="model-comparison">Model Comparison<a class="headerlink" href="#model-comparison" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Cost</th>
-<th>Speed</th>
-<th>Reasoning</th>
-<th>Best For</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>gpt-4o</td>
-<td>$$$</td>
-<td>Medium</td>
-<td>Excellent</td>
-<td>Production, complex tasks</td>
-</tr>
-<tr>
-<td>gpt-4o-mini</td>
-<td>$</td>
-<td>Fast</td>
-<td>Good</td>
-<td>Cost-sensitive, simple tasks</td>
-</tr>
-<tr>
-<td>gpt-3.5-turbo</td>
-<td>$</td>
-<td>Fastest</td>
-<td>Basic</td>
-<td>Legacy only</td>
-</tr>
-</tbody>
-</table>
+<p>-------|------|-------|-----------|----------|
+| gpt-4o | $$$ | Medium | Excellent | Production, complex tasks |
+| gpt-4o-mini | $ | Fast | Good | Cost-sensitive, simple tasks |
+| gpt-3.5-turbo | $ | Fastest | Basic | Legacy only |</p>
 <hr />
 <h2 id="protocol-definition">Protocol Definition<a class="headerlink" href="#protocol-definition" title="Permanent link">&para;</a></h2>
 
@@ -2910,11 +2857,10 @@ llm = OpenAIProvider(client, model="gpt-4o")</p>
 <hr />
 <h2 id="cost-optimization">Cost Optimization<a class="headerlink" href="#cost-optimization" title="Permanent link">&para;</a></h2>
 <h3 id="model-selection_1">Model Selection<a class="headerlink" href="#model-selection_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Most expensive</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">)</span>  <span class="c1"># $0.03/$0.06 per 1M tokens</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">)</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>  <span class="c1"># lower price per token</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># Cheaper</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">)</span>  <span class="c1"># $0.15/$0.60 per 1M tokens</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># Current prices are on OpenAI's pricing page.</span>
 </code></pre></div>
 <h3 id="token-limits">Token Limits<a class="headerlink" href="#token-limits" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Shorter responses = lower cost</span>
@@ -2951,11 +2897,6 @@ llm = OpenAIProvider(client, model="gpt-4o")</p>
 <a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="c1">#     "completion_tokens": 25,</span>
 <a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1">#     "total_tokens": 75</span>
 <a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="c1"># }</span>
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>
-<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="c1"># Estimate cost</span>
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="n">cost</span> <span class="o">=</span> <span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">usage</span><span class="p">[</span><span class="s2">"prompt_tokens"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.03</span> <span class="o">+</span>
-<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        <span class="n">response</span><span class="o">.</span><span class="n">usage</span><span class="p">[</span><span class="s2">"completion_tokens"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.06</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1_000_000</span>
-<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cost: $</span><span class="si">{</span><span class="n">cost</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h2 id="common-issues">Common Issues<a class="headerlink" href="#common-issues" title="Permanent link">&para;</a></h2>

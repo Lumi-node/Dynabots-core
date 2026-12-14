@@ -952,17 +952,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comparison" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comparison
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#swapping-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1458,7 +1447,7 @@
   <span class="md-ellipsis">
     
   
-    Roadmap
+    Ideas
   
 
     
@@ -1741,17 +1730,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#comparison" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comparison
-      
-    </span>
-  </a>
   
 </li>
       
@@ -2910,7 +2888,7 @@ print(f"Tokens used: {response.usage.get('total_tokens', 'unknown')}")</p>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>           <span class="c1"># The LLM's response text</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>              <span class="c1"># Model identifier</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">usage</span><span class="p">)</span>              <span class="c1"># {"prompt_tokens": N, "completion_tokens": N, "total_tokens": N}</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">finish_reason</span><span class="p">)</span>      <span class="c1"># "stop", "length", "tool_calls"</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">finish_reason</span><span class="p">)</span>      <span class="c1"># The service's own stop reason, e.g. "stop" or "end_turn"</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">)</span>         <span class="c1"># Tool calls if any</span>
 </code></pre></div>
 <hr />
@@ -2939,7 +2917,7 @@ print(f"Tokens used: {response.usage.get('total_tokens', 'unknown')}")</p>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
 <a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># {"name": "Alice", "age": 30, "role": "Engineer"}</span>
 </code></pre></div>
-<p>Not all providers support JSON mode. Check provider documentation.</p>
+<p>The Anthropic provider has no native JSON mode: it appends "Respond with valid JSON only." to the system prompt. Check each provider's page.</p>
 <h3 id="max-tokens">Max Tokens<a class="headerlink" href="#max-tokens" title="Permanent link">&para;</a></h3>
 <p>Limit response length:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Short responses</span>
@@ -2999,11 +2977,7 @@ print(f"Tokens used: {response.usage.get('total_tokens', 'unknown')}")</p>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">OllamaProvider</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"qwen2.5:72b"</span><span class="p">)</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
 </code></pre></div>
-<p>Best for:
-- Local development
-- Privacy-sensitive workloads
-- Self-hosted deployments</p>
-<p>Requires: Ollama running locally</p>
+<p>Requires: an Ollama server (default <code>http://localhost:11434</code>).</p>
 <h3 id="openai-cloud">OpenAI (Cloud)<a class="headerlink" href="#openai-cloud" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncOpenAI</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAIProvider</span>
@@ -3012,59 +2986,17 @@ print(f"Tokens used: {response.usage.get('total_tokens', 'unknown')}")</p>
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">)</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
 </code></pre></div>
-<p>Best for:
-- Production workloads
-- Advanced capabilities
-- High-quality outputs</p>
-<p>Also supports Azure OpenAI endpoint.</p>
+<p>Also works with an <code>AsyncAzureOpenAI</code> client.</p>
 <h3 id="anthropic-cloud">Anthropic (Cloud)<a class="headerlink" href="#anthropic-cloud" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">anthropic</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncAnthropic</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnthropicProvider</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">client</span> <span class="o">=</span> <span class="n">AsyncAnthropic</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">"sk-ant-..."</span><span class="p">)</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">AnthropicProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"claude-3-5-sonnet-20241022"</span><span class="p">)</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">AnthropicProvider</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">)</span>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
 </code></pre></div>
-<p>Best for:
-- Constitutional AI
-- Extended thinking (with claude models)
-- Multimodal understanding</p>
-<hr />
-<h2 id="comparison">Comparison<a class="headerlink" href="#comparison" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Provider</th>
-<th>Cost</th>
-<th>Speed</th>
-<th>Customization</th>
-<th>Latency</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ollama</td>
-<td>Free</td>
-<td>Medium</td>
-<td>Full</td>
-<td>Low (local)</td>
-</tr>
-<tr>
-<td>OpenAI</td>
-<td>$$</td>
-<td>Fast</td>
-<td>Limited</td>
-<td>Medium</td>
-</tr>
-<tr>
-<td>Anthropic</td>
-<td>$$</td>
-<td>Fast</td>
-<td>Limited</td>
-<td>Medium</td>
-</tr>
-</tbody>
-</table>
+<p><code>AnthropicProvider</code> sends text messages, an optional system prompt and tools. It does not
+pass image content or thinking settings. See <a href="../../providers/anthropic/">Anthropic</a>.</p>
 <hr />
 <h2 id="swapping-providers">Swapping Providers<a class="headerlink" href="#swapping-providers" title="Permanent link">&para;</a></h2>
 <p>The power of protocols: change LLM without changing agent code.</p>
@@ -3088,15 +3020,12 @@ print(f"Tokens used: {response.usage.get('total_tokens', 'unknown')}")</p>
 <p>No agent code changes needed.</p>
 <hr />
 <h2 id="error-handling">Error Handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h2>
-<p>Providers raise exceptions on failure:</p>
+<p>The providers do not catch or wrap errors from the underlying client, so what is raised
+depends on the service's SDK:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">try</span><span class="p">:</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">llm</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">except</span> <span class="ne">ConnectionError</span><span class="p">:</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"LLM service unreachable"</span><span class="p">)</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid parameters"</span><span class="p">)</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"LLM error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"LLM error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h2 id="best-practices">Best Practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h2>

@@ -1547,7 +1547,7 @@
   <span class="md-ellipsis">
     
   
-    Roadmap
+    Ideas
   
 
     
@@ -2093,7 +2093,7 @@
 <ul>
 <li><code>name</code>: Unique identifier. Used by orchestration frameworks.</li>
 <li><code>capabilities</code>: List of capability names (e.g., "search", "analyze"). Used for routing.</li>
-<li><code>domains</code>: Domain keywords (e.g., "data", "analytics"). Used for smart routing and competition.</li>
+<li><code>domains</code>: Optional, and not part of the <code>Agent</code> protocol. Domain keywords (e.g., "data", "analytics"). ORC's Arena uses them to decide which agents compete for a task, and falls back to <code>capabilities</code> when an agent has none.</li>
 </ul>
 <h3 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2101,7 +2101,7 @@
 <li><code>health_check()</code>: Liveness check. Return <code>True</code> if healthy.</li>
 </ul>
 <h3 id="execution-modes">Execution Modes<a class="headerlink" href="#execution-modes" title="Permanent link">&para;</a></h3>
-<p><strong>Smart Mode</strong> (Recommended)</p>
+<p><strong>Task mode</strong> (<code>Agent</code>)</p>
 <p>Your agent uses its own LLM to understand the task and pick tools.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TaskResult</span><span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="c1"># Use your agent's LLM</span>
@@ -2109,8 +2109,8 @@
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">execute_plan</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">return</span> <span class="n">TaskResult</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="n">task_id</span><span class="o">=</span><span class="n">context</span><span class="p">[</span><span class="s2">"task_id"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">result</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Legacy Mode</strong> (Optional)</p>
-<p>Implement <code>execute_capability()</code> for direct capability routing.</p>
+<p><strong>Capability mode</strong> (<code>LegacyAgent</code>)</p>
+<p>The <code>LegacyAgent</code> protocol (in <code>dynabots_core.protocols.agent</code>) has <code>execute_capability()</code> instead of <code>process_task()</code>, for direct capability routing.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">execute_capability</span><span class="p">(</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="bp">self</span><span class="p">,</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">capability</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -2288,19 +2288,20 @@
 <h2 id="judge">Judge<a class="headerlink" href="#judge" title="Permanent link">&para;</a></h2>
 <p>Evaluates and compares agent submissions. Used in competitive orchestration.</p>
 <h3 id="the-protocol_1">The Protocol<a class="headerlink" href="#the-protocol_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Judge</span><span class="p">,</span> <span class="n">Verdict</span><span class="p">,</span> <span class="n">Submission</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyJudge</span><span class="p">:</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="bp">self</span><span class="p">,</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">submissions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Submission</span><span class="p">],</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Verdict</span><span class="p">:</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">        </span><span class="sd">"""Evaluate submissions and return a verdict."""</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>        <span class="c1"># Compare submissions</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="c1"># Determine winner</span>
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="c1"># Return Verdict</span>
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="o">...</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Judge</span><span class="p">,</span> <span class="n">Verdict</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core.protocols.judge</span><span class="w"> </span><span class="kn">import</span> <span class="n">Submission</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyJudge</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="n">submissions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Submission</span><span class="p">],</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Verdict</span><span class="p">:</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">        </span><span class="sd">"""Evaluate submissions and return a verdict."""</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="c1"># Compare submissions</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="c1"># Determine winner</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="c1"># Return Verdict</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="o">...</span>
 </code></pre></div>
 <h3 id="what-judges-do">What Judges Do<a class="headerlink" href="#what-judges-do" title="Permanent link">&para;</a></h3>
 <p>Compare multiple agents' outputs and pick a winner.</p>
@@ -2375,7 +2376,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionStore</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">store</span> <span class="o">=</span> <span class="n">MyExecutionStore</span><span class="p">()</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">await</span> <span class="n">store</span><span class="o">.</span><span class="n">save_workflow</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"wf_001"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"completed"</span><span class="p">,</span> <span class="o">...</span><span class="p">})</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">await</span> <span class="n">store</span><span class="o">.</span><span class="n">save_workflow</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"wf_001"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"completed"</span><span class="p">})</span>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
 <a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">store</span><span class="o">.</span><span class="n">list_workflows</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 </code></pre></div>
@@ -2384,14 +2385,14 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuditStore</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">audit</span> <span class="o">=</span> <span class="n">MyAuditStore</span><span class="p">()</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">await</span> <span class="n">audit</span><span class="o">.</span><span class="n">log_workflow</span><span class="p">(</span><span class="s2">"wf_001"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"action"</span><span class="p">:</span> <span class="s2">"completed"</span><span class="p">,</span> <span class="o">...</span><span class="p">})</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">await</span> <span class="n">audit</span><span class="o">.</span><span class="n">log_workflow</span><span class="p">(</span><span class="s2">"wf_001"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"action"</span><span class="p">:</span> <span class="s2">"completed"</span><span class="p">})</span>
 </code></pre></div>
 <h3 id="cachestore">CacheStore<a class="headerlink" href="#cachestore" title="Permanent link">&para;</a></h3>
-<p>Pattern cache for O(1) routing.</p>
+<p>Key-value cache, for example of routing decisions.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dynabots_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">CacheStore</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">cache</span> <span class="o">=</span> <span class="n">MyCacheStore</span><span class="p">()</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">await</span> <span class="n">cache</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"pattern_001"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"agent"</span><span class="p">:</span> <span class="s2">"DataAgent"</span><span class="p">,</span> <span class="o">...</span><span class="p">})</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">await</span> <span class="n">cache</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"pattern_001"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"agent"</span><span class="p">:</span> <span class="s2">"DataAgent"</span><span class="p">})</span>
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
 <a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">entry</span> <span class="o">=</span> <span class="k">await</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pattern_001"</span><span class="p">)</span>
 </code></pre></div>
