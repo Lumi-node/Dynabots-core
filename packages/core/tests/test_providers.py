@@ -171,9 +171,43 @@ class TestAnthropicProvider:
     @pytest.mark.asyncio
     async def test_anthropic_provider_instantiation(self, mock_anthropic_client):
         """Test creating an Anthropic provider."""
-        provider = AnthropicProvider(mock_anthropic_client, model="claude-3-5-sonnet-20241022")
+        provider = AnthropicProvider(mock_anthropic_client, model="claude-opus-5-5")
 
-        assert provider.model == "claude-3-5-sonnet-20241022"
+        assert provider.model == "claude-opus-5-5"
+
+    @pytest.mark.asyncio
+    async def test_anthropic_default_model(self, mock_anthropic_client):
+        """The default model is a current Claude model ID."""
+        assert AnthropicProvider(mock_anthropic_client).model == "claude-opus-5-5"
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "model,sent",
+        [
+            ("claude-opus-5-5", False),
+            ("claude-sonnet-5-5", False),
+            ("claude-haiku-5-5", False),
+            ("claude-sonnet-4-6", True),
+        ],
+    )
+    async def test_anthropic_temperature_only_for_models_that_accept_it(
+        self, mock_anthropic_client, model, sent
+    ):
+        """Models that reject sampling parameters get no temperature."""
+        text_block = MagicMock()
+        text_block.type = "text"
+        text_block.text = "ok"
+        mock_response = MagicMock()
+        mock_response.content = [text_block]
+        mock_response.usage = MagicMock(input_tokens=1, output_tokens=1)
+        mock_response.stop_reason = "end_turn"
+        mock_anthropic_client.messages.create = AsyncMock(return_value=mock_response)
+
+        provider = AnthropicProvider(mock_anthropic_client, model=model)
+        await provider.complete([LLMMessage(role="user", content="Hi")])
+
+        call_kwargs = mock_anthropic_client.messages.create.call_args[1]
+        assert ("temperature" in call_kwargs) is sent
 
     @pytest.mark.asyncio
     async def test_anthropic_complete_basic(self, mock_anthropic_client):

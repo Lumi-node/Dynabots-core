@@ -145,8 +145,8 @@ if response.tool_calls:
 
 ### Recommended Models
 
-- **gpt-4o** - Most capable, recommended for production
-- **gpt-4o-mini** - Cheaper, still very capable
+- **gpt-4o** - The provider's default
+- **gpt-4o-mini** - Lower price
 - **gpt-3.5-turbo** - Older, not recommended for new projects
 
 ```python
@@ -157,10 +157,7 @@ llm = OpenAIProvider(client, model="gpt-4o")
 llm = OpenAIProvider(client, model="gpt-4o-mini")
 ```
 
-### Model Comparison
-
-| Model | Cost | Speed | Reasoning | Best For |
-|-------|------|-------|-----------|----------|
+-------|------|-------|-----------|----------|
 | gpt-4o | $$$ | Medium | Excellent | Production, complex tasks |
 | gpt-4o-mini | $ | Fast | Good | Cost-sensitive, simple tasks |
 | gpt-3.5-turbo | $ | Fastest | Basic | Legacy only |
@@ -200,11 +197,10 @@ response = await llm.complete(messages)
 ### Model Selection
 
 ```python
-# Most expensive
-llm = OpenAIProvider(client, model="gpt-4o")  # $0.03/$0.06 per 1M tokens
+llm = OpenAIProvider(client, model="gpt-4o")
+llm = OpenAIProvider(client, model="gpt-4o-mini")  # lower price per token
 
-# Cheaper
-llm = OpenAIProvider(client, model="gpt-4o-mini")  # $0.15/$0.60 per 1M tokens
+# Current prices are on OpenAI's pricing page.
 ```
 
 ### Token Limits
@@ -258,10 +254,6 @@ print(response.usage)
 #     "total_tokens": 75
 # }
 
-# Estimate cost
-cost = (response.usage["prompt_tokens"] * 0.03 +
-        response.usage["completion_tokens"] * 0.06) / 1_000_000
-print(f"Cost: ${cost:.6f}")
 ```
 
 ---

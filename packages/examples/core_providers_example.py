@@ -96,7 +96,7 @@ async def demo_anthropic():
             return
 
         client = AsyncAnthropic()
-        llm = AnthropicProvider(client, model="claude-3-haiku-20240307")
+        llm = AnthropicProvider(client, model="claude-haiku-5-5")
 
         response = await llm.complete([
             LLMMessage(role="system", content="You are a helpful assistant. Be concise."),

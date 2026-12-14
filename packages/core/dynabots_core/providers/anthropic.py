@@ -9,7 +9,7 @@ Example:
     from dynabots_core.providers import AnthropicProvider
 
     client = AsyncAnthropic(api_key="sk-ant-...")
-    llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
+    llm = AnthropicProvider(client, model="claude-opus-5-5")
 
     response = await llm.complete([
         LLMMessage(role="user", content="Hello!")
@@ -24,6 +24,22 @@ from dynabots_core.protocols.llm import (
     ToolDefinition,
 )
 
+# Model families whose API returns a 400 for a sampling parameter such as temperature.
+_NO_SAMPLING_PREFIXES = (
+    "claude-fable-",
+    "claude-mythos-",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "claude-haiku-5",
+    "claude-opus-4-7",
+    "claude-opus-4-8",
+)
+
+
+def _accepts_temperature(model: str) -> bool:
+    """Return False for models that reject ``temperature`` (it is then left out of the request)."""
+    return not model.startswith(_NO_SAMPLING_PREFIXES)
+
 
 class AnthropicProvider:
     """
@@ -32,13 +48,13 @@ class AnthropicProvider:
     Example:
         from anthropic import AsyncAnthropic
         client = AsyncAnthropic()
-        llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
+        llm = AnthropicProvider(client, model="claude-opus-5-5")
     """
 
     def __init__(
         self,
         client: Any,
-        model: str = "claude-3-5-sonnet-20241022",
+        model: str = "claude-opus-5-5",
         max_tokens: int = 4096,
     ) -> None:
         """
@@ -66,7 +82,8 @@ class AnthropicProvider:
 
         Args:
             messages: Conversation messages.
-            temperature: Sampling temperature.
+            temperature: Sampling temperature. Not sent to models that reject it
+                (the Claude 5 family, Opus 4.7 and 4.8).
             max_tokens: Maximum response tokens.
             json_mode: If True, append JSON instruction to system prompt.
             tools: Optional list of tools for function calling.
@@ -95,8 +112,9 @@ class AnthropicProvider:
             "model": self._model,
             "messages": conversation_messages,
             "max_tokens": max_tokens or self._default_max_tokens,
-            "temperature": temperature,
         }
+        if _accepts_temperature(self._model):
+            kwargs["temperature"] = temperature
 
         if system_content.strip():
             kwargs["system"] = system_content.strip()

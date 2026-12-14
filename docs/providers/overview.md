@@ -6,19 +6,19 @@ DynaBots provides unified access to multiple LLM services through the `LLMProvid
 
 ## Comparison
 
-| Provider | Cost | Setup | Latency | Customization | Best For |
-|----------|------|-------|---------|---------------|----------|
-| **Ollama** | Free | Self-hosted | Low (local) | Full control | Development, local testing, privacy |
-| **OpenAI** | $$$ | Cloud API | ~1s | Limited | Production, advanced models |
-| **Anthropic** | $$$ | Cloud API | ~1-2s | Limited | Constitutional AI, long context |
+| Provider | Runs | Needs |
+|----------|------|-------|
+| **Ollama** | On your machine or an Ollama server | `ollama` package and a running server |
+| **OpenAI** | OpenAI's API, or Azure OpenAI | `openai` package and an API key |
+| **Anthropic** | Anthropic's API | `anthropic` package and an API key |
+
+No latency or cost figures are listed: none were measured for this package.
 
 ---
 
 ## Quick Start
 
 ### Ollama (Local)
-
-Best for development and testing.
 
 ```bash
 # Install Ollama
@@ -42,8 +42,6 @@ response = await llm.complete([...])
 
 ### OpenAI (Cloud)
 
-Production-ready, highest capabilities.
-
 ```bash
 pip install dynabots-core[openai]
 export OPENAI_API_KEY="sk-..."
@@ -60,8 +58,6 @@ response = await llm.complete([...])
 
 ### Anthropic (Cloud)
 
-Good for long-context and constitutional AI.
-
 ```bash
 pip install dynabots-core[anthropic]
 export ANTHROPIC_API_KEY="sk-ant-..."
@@ -72,7 +68,7 @@ from anthropic import AsyncAnthropic
 from dynabots_core.providers import AnthropicProvider
 
 client = AsyncAnthropic()
-llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
+llm = AnthropicProvider(client, model="claude-opus-5-5")
 response = await llm.complete([...])
 ```
 
@@ -80,18 +76,15 @@ response = await llm.complete([...])
 
 ## Feature Matrix
 
+What the adapters pass through, read from the code in `packages/core/dynabots_core/providers/`:
+
 | Feature | Ollama | OpenAI | Anthropic |
 |---------|--------|--------|-----------|
-| **Temperature** | Yes | Yes | Yes |
-| **JSON Mode** | Yes | Yes | No* |
-| **Tool Calling** | Yes* | Yes | Yes |
-| **Token Counting** | No | No | Yes |
-| **Vision** | Some models | Yes | Yes |
-| **Streaming** | Yes | Yes | Yes |
-| **Local** | Yes | No | No |
-| **Free** | Yes | No | No |
-
-\* Partial support, model-dependent
+| Temperature | Yes | Yes | Yes, except models that reject it (see [Anthropic](anthropic.md)) |
+| JSON mode | `format="json"` | `response_format` JSON object | No: appends "Respond with valid JSON only." to the system prompt |
+| Tool calling | Yes, model-dependent | Yes | Yes |
+| Usage counts | Yes | Yes | Yes |
+| Streaming, images | Not exposed | Not exposed | Not exposed |
 
 ---
 
@@ -99,24 +92,28 @@ response = await llm.complete([...])
 
 ### Ollama Models (Local)
 
-- **qwen2.5:72b** - Best overall for agent reasoning and tool use
-- **llama3.1:70b** - Strong reasoning, good tool use
-- **mixtral:8x22b** - Fast, good balance
-- **codellama:70b** - Code generation
+- **qwen2.5:72b** - The provider's default
+- **qwen2.5:7b** - A small model, used in the examples
+- **llama3.1:70b**
+- **mixtral:8x22b**
+- **codellama:70b**
 
-Start with **qwen2.5:7b** for testing (small, fast).
+No comparison of these models was run for this documentation. Any model pulled with
+`ollama pull` works.
 
 ### OpenAI Models (Cloud)
 
-- **gpt-4o** - Most capable, recommended
-- **gpt-4o-mini** - Cheaper, still strong
+- **gpt-4o** - The provider's default
+- **gpt-4o-mini** - Lower price
 - **gpt-3.5-turbo** - Legacy, not recommended
 
 ### Anthropic Models (Cloud)
 
-- **claude-3-5-sonnet-20241022** - Best overall
-- **claude-3-haiku-20240307** - Cheaper, lighter
-- **claude-3-opus-20240229** - Most powerful, expensive
+- **claude-opus-5-5** - The provider's default
+- **claude-sonnet-5-5** - Lower price than Opus
+- **claude-haiku-5-5** - Lowest price of the three
+
+Model IDs are retired over time. The current list is in Anthropic's model documentation.
 
 ---
 
@@ -147,25 +144,9 @@ self.llm = llm
 
 ## Cost Considerations
 
-### Ollama
-
-- **Cost**: Free (hardware only)
-- **Best for**: Development, prototyping, local use cases
-- **Trade-off**: Lower model quality, requires GPU/CPU
-
-### OpenAI
-
-- **Input cost**: $0.03 per 1M tokens (GPT-4o)
-- **Output cost**: $0.06 per 1M tokens (GPT-4o)
-- **Best for**: Production, where quality matters
-- **Trade-off**: API costs scale with usage
-
-### Anthropic
-
-- **Input cost**: $0.003 per 1M tokens (Claude 3.5 Sonnet)
-- **Output cost**: $0.015 per 1M tokens
-- **Best for**: Long-context applications
-- **Trade-off**: Slightly different API patterns
+Ollama costs only your hardware. OpenAI and Anthropic bill per token; see their pricing
+pages. Every response carries `usage` token counts (`prompt_tokens`, `completion_tokens`,
+`total_tokens`) that you can multiply by the current price.
 
 ---
 

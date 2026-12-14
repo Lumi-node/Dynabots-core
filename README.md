@@ -21,8 +21,8 @@ named `dynabots-orc`. It is not on PyPI. It is the engine as it was in ORC's fir
 it lacks ORC's themed API and the later fix that keeps the leader on a tie. For ORC, install
 `orc-arena`.
 
-**Status:** version 0.1.1. ORC is the only published orchestrator built on these protocols; the other
-orchestrators named in the documentation's roadmap have not been written.
+**Status:** ORC is the only published orchestrator built on these protocols. The documentation's
+"Ideas" page lists other orchestrators as not built and not scheduled.
 
 <p align="center">
   <picture>
@@ -155,7 +155,7 @@ from dynabots_core.providers import AnthropicProvider, OllamaProvider, OpenAIPro
 
 local = OllamaProvider(model="qwen2.5:7b")  # any model pulled with `ollama pull`
 openai = OpenAIProvider(AsyncOpenAI(), model="gpt-4o")
-claude = AnthropicProvider(AsyncAnthropic(), model="<a current Claude model ID>")
+claude = AnthropicProvider(AsyncAnthropic(), model="claude-opus-5-5")
 
 
 async def main():
@@ -173,7 +173,7 @@ asyncio.run(main())
 |---|---|---|---|
 | `OllamaProvider` | `model`, `host=None`, `options=None` | `qwen2.5:72b` | `pip install "dynabots-core[ollama]"` and an Ollama server (default `http://localhost:11434`) |
 | `OpenAIProvider` | `client`, `model` | `gpt-4o` | An `AsyncOpenAI` or `AsyncAzureOpenAI` client; `pip install "dynabots-core[openai]"` |
-| `AnthropicProvider` | `client`, `model`, `max_tokens=4096` | `claude-3-5-sonnet-20241022`, retired by Anthropic in October 2025: pass `model=` | An `AsyncAnthropic` client; `pip install "dynabots-core[anthropic]"` |
+| `AnthropicProvider` | `client`, `model`, `max_tokens=4096` | `claude-opus-5-5`. The provider leaves `temperature` out of the request for the Claude 5 family and Opus 4.7 and 4.8, which reject it | An `AsyncAnthropic` client; `pip install "dynabots-core[anthropic]"` |
 
 `OllamaProvider` also has `list_models()` and `pull_model(model)`.
 
@@ -199,7 +199,7 @@ can.
 | File | What it shows |
 |---|---|
 | [`simple_agent_example.py`](packages/examples/simple_agent_example.py) | An agent that answers questions about a small in-memory employee list. It asks an Ollama model when the `ollama` package is installed, and matches keywords otherwise. |
-| [`core_providers_example.py`](packages/examples/core_providers_example.py) | One prompt through Ollama, then OpenAI and Anthropic when their API keys are set, then Ollama's JSON mode. Its Anthropic model ID, `claude-3-haiku-20240307`, has been retired. |
+| [`core_providers_example.py`](packages/examples/core_providers_example.py) | One prompt through Ollama, then OpenAI and Anthropic when their API keys are set, then Ollama's JSON mode. Its Anthropic model ID is `claude-haiku-5-5`. |
 | [`orc_arena_example.py`](packages/examples/orc_arena_example.py) | Three agents in the `dynabots_orc` Arena, judged by an `LLMJudge` on Ollama, or by a stand-in judge that prefers the faster agent when the `ollama` package is missing. Needs `packages/orc` installed from source. |
 
 ### Development

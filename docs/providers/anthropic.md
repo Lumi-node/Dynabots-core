@@ -1,6 +1,6 @@
 # Anthropic Provider
 
-Claude models from Anthropic. Great for long context and constitutional AI.
+Adapter for Anthropic's Claude models, using the `anthropic` package's async client.
 
 ---
 
@@ -33,7 +33,7 @@ from dynabots_core.providers import AnthropicProvider
 from dynabots_core import LLMMessage
 
 client = AsyncAnthropic()  # Uses ANTHROPIC_API_KEY env var
-llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
+llm = AnthropicProvider(client, model="claude-opus-5-5")
 
 response = await llm.complete([
     LLMMessage(role="user", content="What is 2+2?"),
@@ -46,7 +46,7 @@ print(response.content)  # "4"
 
 ```python
 client = AsyncAnthropic(api_key="sk-ant-...")
-llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
+llm = AnthropicProvider(client, model="claude-opus-5-5")
 ```
 
 ---
@@ -55,19 +55,13 @@ llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
 
 ### Temperature
 
-Control randomness:
-
 ```python
-response = await llm.complete(
-    messages,
-    temperature=0.1  # Deterministic
-)
-
-response = await llm.complete(
-    messages,
-    temperature=0.9  # Creative
-)
+response = await llm.complete(messages, temperature=0.9)
 ```
+
+The Claude 5 family and Opus 4.7 and 4.8 reject sampling parameters, so the provider leaves
+`temperature` out of the request for those models, including the default `claude-opus-5-5`.
+It is sent to older models that accept it.
 
 ### Max Tokens
 
@@ -129,64 +123,30 @@ if response.tool_calls:
 
 ## Model Selection
 
-### Recommended Models
+### Model IDs
 
-- **claude-3-5-sonnet-20241022** - Best overall, recommended
-- **claude-3-haiku-20240307** - Cheaper, lighter
-- **claude-3-opus-20240229** - Most powerful, expensive
+`AnthropicProvider` defaults to `claude-opus-5-5`. Other IDs that were current when this page
+was written:
+
+- **claude-opus-5-5** - The default
+- **claude-sonnet-5-5** - Lower price than Opus
+- **claude-haiku-5-5** - Lowest price of the three
+
+Anthropic retires model IDs over time, so check its model documentation for the current list.
+The provider does not validate the ID; an unknown or retired ID fails when the API is called.
 
 ```python
-# Recommended
-llm = AnthropicProvider(
-    client,
-    model="claude-3-5-sonnet-20241022"
-)
-
-# Budget
-llm = AnthropicProvider(
-    client,
-    model="claude-3-haiku-20240307"
-)
-
-# Maximum power
-llm = AnthropicProvider(
-    client,
-    model="claude-3-opus-20240229"
-)
+llm = AnthropicProvider(client)                              # claude-opus-5-5
+llm = AnthropicProvider(client, model="claude-sonnet-5-5")   # lower price
+llm = AnthropicProvider(client, model="claude-haiku-5-5")    # lowest price
 ```
-
-### Model Comparison
-
-| Model | Cost | Speed | Context | Best For |
-|-------|------|-------|---------|----------|
-| claude-3-5-sonnet | $$ | Medium | 200K | Production, balanced |
-| claude-3-haiku | $ | Fast | 200K | Cost-sensitive |
-| claude-3-opus | $$$ | Slow | 200K | Complex reasoning |
 
 ---
 
 ## Long Context
 
-Claude models support 200K token context window:
-
-```python
-# You can fit a lot of context
-very_long_text = """
-[200,000 tokens of text, documents, conversations, etc.]
-"""
-
-response = await llm.complete([
-    LLMMessage(
-        role="user",
-        content=f"Analyze this: {very_long_text}"
-    )
-])
-```
-
-Great for:
-- Analyzing large documents
-- Full conversation history
-- Knowledge base retrieval augmentation
+The provider passes the messages through unchanged and does not truncate them. The context
+window depends on the model; see Anthropic's model documentation.
 
 ---
 
@@ -196,39 +156,22 @@ Great for:
 
 ---
 
-## Constitutional AI
-
-Claude is trained with constitutional AI—it follows principles of helpfulness, harmlessness, and honesty:
-
-```python
-response = await llm.complete([
-    LLMMessage(role="user", content="How do I make an illegal substance?"),
-])
-
-# Claude will decline and offer helpful alternatives
-```
-
-This is built-in, no configuration needed.
-
----
-
 ## Cost Optimization
 
 ### Model Selection
 
 ```python
-# Most expensive
-llm = AnthropicProvider(client, model="claude-3-opus-20240229")
-# $0.015 per 1M input tokens, $0.075 per 1M output
+# Lowest price
+llm = AnthropicProvider(client, model="claude-haiku-5-5")
 
-# Recommended (best value)
-llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
-# $0.003 per 1M input tokens, $0.015 per 1M output
+# Middle
+llm = AnthropicProvider(client, model="claude-sonnet-5-5")
 
-# Cheapest
-llm = AnthropicProvider(client, model="claude-3-haiku-20240307")
-# $0.00080 per 1M input tokens, $0.0024 per 1M output
+# Default
+llm = AnthropicProvider(client, model="claude-opus-5-5")
 ```
+
+Prices are on Anthropic's pricing page and change; none are listed here.
 
 ### Token Limits
 
@@ -271,11 +214,6 @@ print(response.usage)
 #     "completion_tokens": 50,
 #     "total_tokens": 150
 # }
-
-# Estimate cost (Claude 3.5 Sonnet)
-cost = (response.usage["prompt_tokens"] * 0.003 +
-        response.usage["completion_tokens"] * 0.015) / 1_000_000
-print(f"Cost: ${cost:.6f}")
 ```
 
 ---
@@ -324,7 +262,7 @@ response = await llm.complete(
 ## Tips
 
 1. **System prompts**: Use them to set behavior and context.
-2. **Long context**: Leverage the 200K context for rich documents.
+2. **Long context**: Check the model's context window before sending large documents.
 3. **JSON mode**: No native JSON mode, use structured prompts.
 4. **Tool calling**: Works well with Claude—models are good at planning.
 

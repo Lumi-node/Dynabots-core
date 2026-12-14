@@ -1,6 +1,6 @@
 # Ollama Provider
 
-Local LLMs using Ollama. Best for development and privacy-sensitive workloads.
+Adapter for models served by a local or remote Ollama server.
 
 ---
 
@@ -169,28 +169,11 @@ if response.tool_calls:
 
 ---
 
-## Recommended Models
+## Model Names
 
-### For Agents (Best Overall)
-
-- **qwen2.5:72b** - Excellent reasoning, tool use, code
-- **qwen2.5:7b** - Smaller, faster (testing)
-- **llama3.1:70b** - Strong reasoning, good tool use
-
-### For Code
-
-- **codellama:70b** - Best for code generation
-- **qwen2.5:72b** - Also very good for code
-
-### Fast & Cheap
-
-- **mixtral:8x22b** - Fast, good quality
-- **neural-chat:7b** - Very fast, decent quality
-
-### Long Context
-
-- **qwen2.5:72b** - Handles 8K+ context
-- **llama3.1:70b** - 8K context
+`OllamaProvider` defaults to `qwen2.5:72b`; the examples use `qwen2.5:7b`. Any model pulled
+with `ollama pull` can be passed as `model=`. No comparison of models was run for this
+documentation. Whether a model supports tool calls depends on the model.
 
 ---
 
@@ -227,9 +210,9 @@ For multiple requests:
 
 ```python
 # Ollama keeps model in memory after first use
-response1 = await llm.complete(messages1)  # Slow (load model)
-response2 = await llm.complete(messages2)  # Fast (model cached)
-response3 = await llm.complete(messages3)  # Fast
+response1 = await llm.complete(messages1)  # The server loads the model
+response2 = await llm.complete(messages2)  # The model is normally still loaded
+response3 = await llm.complete(messages3)
 ```
 
 ---

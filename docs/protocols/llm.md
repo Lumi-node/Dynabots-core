@@ -134,7 +134,7 @@ response = await provider.complete(messages)
 print(response.content)           # The LLM's response text
 print(response.model)              # Model identifier
 print(response.usage)              # {"prompt_tokens": N, "completion_tokens": N, "total_tokens": N}
-print(response.finish_reason)      # "stop", "length", "tool_calls"
+print(response.finish_reason)      # The service's own stop reason, e.g. "stop" or "end_turn"
 print(response.tool_calls)         # Tool calls if any
 ```
 
@@ -174,7 +174,7 @@ data = json.loads(response.content)
 print(data)  # {"name": "Alice", "age": 30, "role": "Engineer"}
 ```
 
-Not all providers support JSON mode. Check provider documentation.
+The Anthropic provider has no native JSON mode: it appends "Respond with valid JSON only." to the system prompt. Check each provider's page.
 
 ### Max Tokens
 
@@ -249,12 +249,7 @@ llm = OllamaProvider(model="qwen2.5:72b")
 response = await llm.complete(messages)
 ```
 
-Best for:
-- Local development
-- Privacy-sensitive workloads
-- Self-hosted deployments
-
-Requires: Ollama running locally
+Requires: an Ollama server (default `http://localhost:11434`).
 
 ### OpenAI (Cloud)
 
@@ -267,12 +262,7 @@ llm = OpenAIProvider(client, model="gpt-4o")
 response = await llm.complete(messages)
 ```
 
-Best for:
-- Production workloads
-- Advanced capabilities
-- High-quality outputs
-
-Also supports Azure OpenAI endpoint.
+Also works with an `AsyncAzureOpenAI` client.
 
 ### Anthropic (Cloud)
 
@@ -281,24 +271,12 @@ from anthropic import AsyncAnthropic
 from dynabots_core.providers import AnthropicProvider
 
 client = AsyncAnthropic(api_key="sk-ant-...")
-llm = AnthropicProvider(client, model="claude-3-5-sonnet-20241022")
+llm = AnthropicProvider(client, model="claude-opus-5-5")
 response = await llm.complete(messages)
 ```
 
-Best for:
-- Constitutional AI
-- Extended thinking (with claude models)
-- Multimodal understanding
-
----
-
-## Comparison
-
-| Provider | Cost | Speed | Customization | Latency |
-|----------|------|-------|---------------|---------|
-| Ollama | Free | Medium | Full | Low (local) |
-| OpenAI | $$ | Fast | Limited | Medium |
-| Anthropic | $$ | Fast | Limited | Medium |
+`AnthropicProvider` sends text messages, an optional system prompt and tools. It does not
+pass image content or thinking settings. See [Anthropic](../providers/anthropic.md).
 
 ---
 
@@ -331,15 +309,12 @@ No agent code changes needed.
 
 ## Error Handling
 
-Providers raise exceptions on failure:
+The providers do not catch or wrap errors from the underlying client, so what is raised
+depends on the service's SDK:
 
 ```python
 try:
     response = await llm.complete(messages)
-except ConnectionError:
-    print("LLM service unreachable")
-except ValueError:
-    print("Invalid parameters")
 except Exception as e:
     print(f"LLM error: {e}")
 ```
