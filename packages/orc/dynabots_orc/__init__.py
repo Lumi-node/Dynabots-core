@@ -17,12 +17,12 @@ Example:
 """
 
 from dynabots_orc.arena import Arena, ArenaConfig, TrialResult
-from dynabots_orc.judges import LLMJudge, MetricsJudge, ConsensusJudge
+from dynabots_orc.judges import ConsensusJudge, LLMJudge, MetricsJudge
 from dynabots_orc.strategies import (
-    ChallengeStrategy,
     AlwaysChallenge,
-    ReputationBased,
+    ChallengeStrategy,
     CooldownStrategy,
+    ReputationBased,
     SpecialistStrategy,
 )
 

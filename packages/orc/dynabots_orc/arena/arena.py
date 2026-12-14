@@ -10,16 +10,16 @@ The Arena is the core orchestration component of Orc!!. It:
 """
 
 import random
+import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Set
-import uuid
 
 from dynabots_core import Agent, Judge, Verdict
 from dynabots_core.protocols.storage import ReputationStore
 
 from dynabots_orc.arena.trial import Trial, TrialResult
-from dynabots_orc.strategies import ChallengeStrategy, AlwaysChallenge
+from dynabots_orc.strategies import AlwaysChallenge, ChallengeStrategy
 
 
 @dataclass
