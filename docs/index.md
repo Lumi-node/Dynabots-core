@@ -12,10 +12,10 @@ hide:
 
 # **DynaBots**
 
-### Multi-agent orchestration for Python.
+### Shared interfaces for AI agent systems in Python.
 
-A protocol-first foundation for building, evaluating, and deploying AI agent systems.
-Zero dependencies. Any LLM. Multiple orchestration philosophies.
+Protocols for agents, judges, tools and model providers, a `TaskResult` type, and adapters
+for Ollama, OpenAI and Anthropic. No required dependencies.
 
 [Get Started](getting-started/installation.md){ .md-button .md-button--primary }
 [View on GitHub](https://github.com/Lumi-node/Dynabots-core){ .md-button }
@@ -26,12 +26,11 @@ Zero dependencies. Any LLM. Multiple orchestration philosophies.
 
 <div class="grid cards" markdown>
 
--   :material-protocol:{ .lg .middle } **Protocol-First**
+-   :material-protocol:{ .lg .middle } **Protocols, not base classes**
 
     ---
 
-    No base classes. No framework lock-in. Just implement the right methods
-    using Python's structural subtyping and your class works everywhere.
+    Implement the right methods and your class qualifies, by Python's structural typing.
 
     [:octicons-arrow-right-24: Learn the protocols](getting-started/concepts.md)
 
@@ -39,28 +38,28 @@ Zero dependencies. Any LLM. Multiple orchestration philosophies.
 
     ---
 
-    Unified interface for Ollama (local, free), OpenAI, and Anthropic.
-    Swap providers without changing your agent code.
+    One `complete()` interface over Ollama, OpenAI and Anthropic, so code written against
+    it does not change when the provider does.
 
     [:octicons-arrow-right-24: Provider guide](providers/overview.md)
 
--   :material-sword-cross:{ .lg .middle } **ORC — Competitive Orchestration**
+-   :material-sword-cross:{ .lg .middle } **ORC: competing agents**
 
     ---
 
-    Agents compete for domain leadership in the Arena.
-    The best performer earns the crown — until challenged.
+    In ORC's Arena, agents compete for each domain. A judge compares them and the winner
+    leads until challenged.
 
     [:octicons-arrow-right-24: Explore ORC](ecosystem/orc.md)
 
--   :material-puzzle:{ .lg .middle } **Composable Ecosystem**
+-   :material-puzzle:{ .lg .middle } **Orchestrators on top**
 
     ---
 
-    `dynabots-core` provides the foundation. Orchestration packages layer on top.
-    Each independently installable. All share the same protocols.
+    `dynabots-core` defines the interfaces. ORC is the one orchestrator built on them;
+    other ideas are listed as not built.
 
-    [:octicons-arrow-right-24: See the roadmap](ecosystem/roadmap.md)
+    [:octicons-arrow-right-24: Ideas, not built](ecosystem/roadmap.md)
 
 </div>
 
@@ -105,21 +104,22 @@ Zero dependencies. Any LLM. Multiple orchestration philosophies.
 
     # Anthropic
     from anthropic import AsyncAnthropic
-    llm = AnthropicProvider(AsyncAnthropic(), model="claude-sonnet-4-20250514")
+    llm = AnthropicProvider(AsyncAnthropic(), model="claude-opus-5-5")
     ```
 
 === "Run an Arena (ORC)"
 
     ```python
-    from dynabots_orc import Arena, MetricsJudge
+    # pip install orc-arena
+    from orc import Arena, MetricsJudge
 
     arena = Arena(
         agents=[DataAgent(), AnalyticsAgent()],
         judge=MetricsJudge(),
-        on_succession=lambda old, new, d: print(f"{new} defeats {old}!"),
+        on_succession=lambda old, new, domain: print(f"{new} replaces {old} in {domain}"),
     )
 
-    result = await arena.process("Analyze Q4 sales data")
+    result = await arena.process("Analyze Q4 sales data", domain="analytics")
     print(f"Winner: {result.winner}")
     ```
 
@@ -132,13 +132,10 @@ Zero dependencies. Any LLM. Multiple orchestration philosophies.
 │              Your Application               │
 └─────────────────────────────────────────────┘
                       │
-         ┌────────────┼────────────┐
-         ▼            ▼            ▼
-   ┌──────────┐ ┌──────────┐ ┌──────────┐
-   │   ORC    │ │  [SAO]   │ │ [FORGE]  │
-   │  Arena   │ │  Tower   │ │  Anvil   │
-   └────┬─────┘ └────┬─────┘ └────┬─────┘
-        └─────────────┼────────────┘
+                      ▼
+           ┌─────────────────────┐
+           │  ORC (orc-arena)    │   other orchestrators: not built
+           └──────────┬──────────┘
                       ▼
            ┌─────────────────────┐
            │   dynabots-core     │
@@ -158,11 +155,10 @@ Zero dependencies. Any LLM. Multiple orchestration philosophies.
 
 | Package | Install | Description |
 |---------|---------|-------------|
-| **dynabots-core** | `pip install dynabots-core` | Protocols, LLM providers, TaskResult |
-| **orc-arena** | `pip install orc-arena` | Competitive orchestration — agents fight for leadership |
-| *SAO* | *coming soon* | Survival RL — agents level up through challenge floors |
-| *FORGE* | *coming soon* | Adversarial refinement — critic-driven improvement |
-| *HIVE* | *coming soon* | Swarm intelligence — leaderless emergent convergence |
+| **dynabots-core** | `pip install dynabots-core` | Protocols, model providers, `TaskResult` |
+| **orc-arena** | `pip install orc-arena` | ORC: agents compete for each domain |
+
+Other orchestration ideas are on the [Ideas](ecosystem/roadmap.md) page. None is built.
 
 ---
 

@@ -61,7 +61,7 @@ print(result.skip_reason)          # "Data is already up to date"
 print(result.should_continue)      # False (downstream skip)
 ```
 
-Perfect for conditional workflows:
+For a conditional workflow:
 
 ```python
 # Example: Email notification task
@@ -89,13 +89,14 @@ result = TaskResult.partial(
 print(result.outcome)           # TaskOutcome.PARTIAL
 print(result.data)              # {"processed": 35, "failed": 5}
 print(result.should_continue)   # True (has usable data)
+print(result.skip_reason)       # "Timeout after 30s, processed 35/40 records"
 ```
 
 Good for resilient workflows—downstream tasks work with partial data.
 
 ### SKIPPED
 
-Task was skipped intentionally:
+Task was skipped intentionally. `skipped()` takes no `duration_ms`:
 
 ```python
 result = TaskResult.skipped(
@@ -194,7 +195,7 @@ else:
 result.timestamp               # When result was created
 result.duration_ms            # How long task took (milliseconds)
 result.error_message          # Error if FAILURE
-result.skip_reason            # Reason if NO_ACTION_NEEDED/SKIPPED
+result.skip_reason            # Reason, for NO_ACTION_NEEDED, SKIPPED and PARTIAL
 result.metadata               # Custom data
 ```
 
@@ -239,11 +240,12 @@ data = result.to_dict()
 #     "task_id": "task_001",
 #     "outcome": "success",
 #     "data": {"count": 42},
+#     "metadata": {},
 #     "should_continue": True,
-#     "timestamp": "2024-03-26T...",
+#     "skip_reason": None,
+#     "timestamp": "<ISO 8601 time, UTC>",
 #     "duration_ms": None,
 #     "error_message": None,
-#     "skip_reason": None,
 #     "is_actionable": True,
 #     "is_success": True,
 # }
@@ -252,14 +254,7 @@ data = result.to_dict()
 ### From Dictionary
 
 ```python
-data = {
-    "task_id": "task_001",
-    "outcome": "success",
-    "data": {"count": 42},
-    ...
-}
-
-result = TaskResult.from_dict(data)
+result = TaskResult.from_dict(data)  # data from to_dict() above
 ```
 
 Good for storage and transmission.

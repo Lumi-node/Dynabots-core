@@ -54,6 +54,7 @@ class SimpleAgent:
 With LLM-powered task understanding:
 
 ```python
+import ast
 import asyncio
 from typing import Any, Dict, List
 from dynabots_core import Agent, TaskResult, LLMMessage
@@ -136,9 +137,9 @@ Determine which tool(s) to use and execute them."""
         return f"Results for '{query}'"
 
     async def _compute_calculation(self, expr: str) -> str:
-        """Compute a mathematical expression."""
+        """Evaluate a Python literal such as a number."""
         try:
-            return str(eval(expr))
+            return str(ast.literal_eval(expr))
         except Exception as e:
             return f"Error: {e}"
 
@@ -152,7 +153,7 @@ Determine which tool(s) to use and execute them."""
 
 ## Domains and Capabilities
 
-Use these to enable intelligent routing.
+An orchestrator can use these to decide which agents get a task.
 
 ### Capabilities
 
@@ -169,11 +170,11 @@ def capabilities(self) -> List[str]:
     ]
 ```
 
-Used by orchestration frameworks to route tasks to capable agents.
+An orchestrator can use them to route tasks to capable agents. ORC falls back to `capabilities` as its domains when an agent has no `domains`.
 
 ### Domains
 
-List topic areas your agent covers:
+`domains` is optional and is not part of the `Agent` protocol. List topic areas your agent covers:
 
 ```python
 @property
@@ -185,7 +186,7 @@ def domains(self) -> List[str]:
     ]
 ```
 
-Used for smart routing and competition (agents compete within domains).
+ORC uses them to decide which agents compete: agents that share a domain compete for tasks in it.
 
 ### Overlapping Domains
 
@@ -205,7 +206,7 @@ domains = ["analytics", "reporting"]
 
 ## Task Context
 
-The `context` dict passed to `process_task()` contains execution metadata:
+The orchestrator passes a `context` dict to `process_task()`. ORC's Arena sets `task_id` and passes through any other keys the caller supplied. The protocol defines no other fields, so read the rest defensively:
 
 ```python
 async def process_task(self, task: str, context: Dict[str, Any]) -> TaskResult:
@@ -218,12 +219,10 @@ async def process_task(self, task: str, context: Dict[str, Any]) -> TaskResult:
     ...
 ```
 
-Standard fields:
+Keys used in the example above:
 
-- `task_id`: Unique task identifier
-- `workflow_id`: Parent workflow (optional)
-- `parent_results`: Results from upstream tasks (optional)
-- `user_context`: User metadata (email, etc.) (optional)
+- `task_id`: Unique task identifier (set by ORC's Arena)
+- `workflow_id`, `parent_results`, `user_context`: Conventions an orchestrator may follow; ORC does not set them
 
 ---
 
@@ -244,7 +243,7 @@ async def health_check(self) -> bool:
         return False
 ```
 
-Orchestration frameworks periodically call `health_check()` to detect faulty agents.
+`health_check()` is part of the protocol so that an orchestrator can use it. ORC's Arena does not call it.
 
 ---
 
@@ -265,7 +264,7 @@ def use_agent(obj):
 
 ## Execution Modes
 
-### Smart Mode (Recommended)
+### Task mode (`Agent`)
 
 Your agent uses its own LLM to understand tasks:
 
@@ -283,24 +282,17 @@ Pros:
 - Use any tools
 - Better for complex tasks
 
-### Legacy Mode (Optional)
+### Capability mode (`LegacyAgent`)
 
-Implement `execute_capability()` for direct routing:
+`dynabots_core.protocols.agent.LegacyAgent` is a second protocol with `execute_capability()` in
+place of `process_task()`, for direct routing:
 
 ```python
-from typing import Any, Dict, List, Protocol, runtime_checkable
-
-@runtime_checkable
-class LegacyAgent(Protocol):
-    async def execute_capability(
-        self,
-        capability: str,
-        parameters: Dict[str, Any],
-        context: Dict[str, Any],
-    ) -> "TaskResult":
-        """Execute a specific capability directly."""
-        ...
+from dynabots_core.protocols.agent import LegacyAgent
 ```
+
+It has `name`, `capabilities`, `async execute_capability(capability, parameters, context) -> TaskResult`
+and `health_check()`.
 
 Pros:
 - Predictable, direct routing
@@ -313,7 +305,7 @@ Pros:
 
 1. **Stateless agents**: Agents should be stateless. Store data in dedicated services.
 2. **Health checks**: Always implement `health_check()`. Return fast.
-3. **Domains**: Be specific with domains. Overlapping domains enable competition.
+3. **Domains**: Be specific with domains. In ORC, overlapping domains make agents compete.
 4. **Error handling**: Return `TaskResult.failure()` with clear error messages.
 5. **Metadata**: Use `TaskResult.metadata` to attach domain-specific data.
 

@@ -1,481 +1,199 @@
-# ORC: Competitive Orchestration
+# ORC: agents that compete
 
-Agents compete for leadership through trials. The best agent wins and becomes the Warlord until challenged.
+ORC is an orchestrator built on the `dynabots-core` protocols. Agents that claim the same domain compete for tasks in it. A judge compares their results, the winner leads that domain, and a later challenger can replace it.
 
----
+ORC is a separate project: [Lumi-node/ORC](https://github.com/Lumi-node/ORC), published as `orc-arena`. This page covers how it uses the `dynabots-core` protocols. The ORC README and documentation are the reference for ORC itself.
 
-## Overview
+ORC's own words, with the plain meaning:
 
-ORC implements **brutalist hierarchy**—a competitive orchestration philosophy where agents earn leadership through performance.
-
-- **Agents compete**: Multiple agents process the same task
-- **Judges evaluate**: Determine which agent did better
-- **Succession**: Winner becomes the leader (Warlord)
-- **Reputation**: Scores track agent performance over time
-- **Domain-specific**: Different agents can lead different domains
+| ORC term | Meaning |
+|----------|---------|
+| Arena | The object that routes tasks and runs trials |
+| Warlord | The agent currently leading a domain |
+| Challenger | An agent that claims the same domain and may be sent against the Warlord |
+| Trial | One task given to both, with a `Judge` choosing the better result |
+| Succession | The challenger wins and becomes the Warlord |
 
 ---
 
 ## Installation
 
 ```bash
-pip install dynabots-orc
+pip install orc-arena
 ```
 
-Or install with core:
-
-```bash
-pip install dynabots-core dynabots-orc
-```
+The import name is `orc`. It installs `dynabots-core` as a dependency. This repository also
+holds an earlier copy of the engine under `packages/orc`, named `dynabots-orc`. It is not on
+PyPI, and the code on this page uses `orc`.
 
 ---
 
-## Quick Example
+## Quick example
+
+Two agents share the `analytics` domain. `MetricsJudge` compares their results by latency,
+cost and an optional accuracy check, so no model is needed.
 
 ```python
 import asyncio
-from dynabots_orc import Arena, LLMJudge
+
 from dynabots_core import TaskResult
-from dynabots_core.providers import OllamaProvider
+from orc import Arena, MetricsJudge
 
-# Define competing agents
+
 class DataAgent:
-    @property
-    def name(self) -> str:
-        return "DataAgent"
+    name = "DataAgent"
+    capabilities = ["fetch_data", "query"]
+    domains = ["data", "analytics"]
 
-    @property
-    def capabilities(self) -> list[str]:
-        return ["fetch_data", "query"]
+    async def process_task(self, task, context):
+        return TaskResult.success(task_id=context["task_id"], data={"records": 42})
 
-    @property
-    def domains(self) -> list[str]:
-        return ["data", "analytics"]
-
-    async def process_task(self, task: str, context: dict) -> TaskResult:
-        # Simulate data fetching
-        return TaskResult.success(
-            task_id=context["task_id"],
-            data={"source": "database", "records": 42}
-        )
-
-    async def health_check(self) -> bool:
+    async def health_check(self):
         return True
+
 
 class AnalyticsAgent:
-    @property
-    def name(self) -> str:
-        return "AnalyticsAgent"
+    name = "AnalyticsAgent"
+    capabilities = ["analyze", "visualize"]
+    domains = ["analytics", "reporting"]
 
-    @property
-    def capabilities(self) -> list[str]:
-        return ["analyze", "visualize"]
-
-    @property
-    def domains(self) -> list[str]:
-        return ["analytics", "reporting"]
-
-    async def process_task(self, task: str, context: dict) -> TaskResult:
-        # Simulate analysis
+    async def process_task(self, task, context):
         return TaskResult.success(
-            task_id=context["task_id"],
-            data={"insights": ["trend_up", "anomaly_detected"]}
+            task_id=context["task_id"], data={"insights": ["trend_up", "anomaly_detected"]}
         )
 
-    async def health_check(self) -> bool:
+    async def health_check(self):
         return True
 
-async def main():
-    # Create LLM judge
-    llm = OllamaProvider(model="qwen2.5:7b")
-    judge = LLMJudge(llm)
 
-    # Create arena
+async def main():
     arena = Arena(
         agents=[DataAgent(), AnalyticsAgent()],
-        judge=judge,
-        on_challenge=lambda old, challenger, domain: print(
-            f"Challenge: {challenger} vs {old} for {domain}"
+        judge=MetricsJudge(),
+        on_challenge=lambda warlord, challenger, domain: print(
+            f"Challenge in {domain}: {challenger} vs {warlord}"
         ),
-        on_succession=lambda old, new, domain: print(
-            f"Succession: {new} defeats {old} for {domain}"
-        ),
+        on_succession=lambda old, new, domain: print(f"{new} replaces {old} in {domain}"),
     )
 
-    # Process tasks
-    result = await arena.process(
-        "Analyze Q4 sales data",
-        domain="analytics"
-    )
+    result = await arena.process("Analyze Q4 sales data", domain="analytics")
+    print("Winner:", result.winner)
+    print("Challenged:", result.was_challenged)
 
-    print(f"Winner: {result.winner}")
-    print(f"Challenged: {result.was_challenged}")
 
 asyncio.run(main())
 ```
 
+Whether a challenge happens is random (see `challenge_probability` below), so a run may print
+no challenge line and `Challenged: False`. The agent that claimed `analytics` first
+(`DataAgent`) is the Warlord until a trial says otherwise.
+
 ---
 
-## Core Concepts
+## How the Arena uses the protocols
 
-### Arena
+- It calls each agent's `process_task(task, context)` and reads the `TaskResult`.
+- It collects the results as `Submission` objects and calls the judge's `evaluate(task, submissions)`, which returns a `Verdict`.
+- It treats an agent's `domains` as the domains the agent claims, and falls back to `capabilities` when there is no `domains`.
+- It can write reputation changes to a `ReputationStore`.
 
-Manages competition between agents:
+---
+
+## The Arena
 
 ```python
-from dynabots_orc import Arena
+from orc import Arena, ArenaConfig
 
 arena = Arena(
     agents=[agent1, agent2, agent3],
     judge=judge,
-    on_challenge=challenge_handler,
-    on_succession=succession_handler,
+    config=ArenaConfig(challenge_probability=0.3),
+    reputation_store=None,        # optional ReputationStore
+    on_challenge=None,            # (warlord, challenger, domain)
+    on_succession=None,           # (old_warlord, new_warlord, domain)
+    on_trial_complete=None,       # (verdict)
 )
 
 result = await arena.process("task description", domain="analytics")
 ```
 
-### Warlord
+`process` returns a `TrialResult`: `winner`, `winner_result` (a `TaskResult`), `data`,
+`was_challenged`, `verdict`, `warlord_result`, `challenger_result`, `trial_id`, `timestamp`
+and `duration_ms`. Without a `domain`, the Arena guesses one from the task text.
 
-The current leader for a domain:
-
-```python
-# Get current leader
-warlord = arena.get_warlord("analytics")
-print(f"Current leader: {warlord}")
-
-# All warlords
-leaders = arena.get_warlords()
-# {"data": "DataAgent", "analytics": "AnalyticsAgent", ...}
-```
-
-### Trial
-
-Head-to-head execution judged by a Judge:
+Reading state:
 
 ```python
-# Trials happen automatically when arena processes tasks
-# But you can access the history
-trials = arena.get_trial_history()
-
-for trial in trials:
-    print(f"{trial.domain}: {trial.winner} won")
+arena.get_warlord("analytics")                 # name of the current leader, or None
+arena.get_reputation("DataAgent", "data")      # float, starts at 0.5
+arena.get_leaderboard("analytics", limit=10)   # list of dicts: agent, reputation, wins, losses, is_warlord
+arena.get_trial_history(limit=50)              # list of TrialResult
+arena.register_agent(agent)
+arena.unregister_agent("DataAgent")
 ```
 
-### Reputation
-
-Scores track agent performance:
-
-```python
-# Get an agent's reputation
-score = arena.get_reputation("DataAgent", "data")
-print(f"DataAgent's data score: {score}")
-
-# Leaderboard
-leaderboard = arena.get_leaderboard("data", limit=10)
-for entry in leaderboard:
-    print(f"{entry['agent']}: {entry['wins']} wins, rep {entry['reputation']:.2f}")
-```
+`ArenaConfig` fields: `challenge_probability`, `min_reputation_to_challenge`,
+`challenge_cooldown_seconds`, `min_trials_for_leadership`, `leadership_decay_rate`,
+`max_consecutive_defenses`, `trial_timeout_seconds`, `parallel_trial_execution` and
+`default_reputation`. The defaults are in the ORC source. In orc-arena 0.1.0 and the copy in this repository,
+the Arena does not read `min_trials_for_leadership` or `leadership_decay_rate`.
 
 ---
 
 ## Judges
 
-Use any Judge implementation:
-
-### LLM Judge
-
-Use an LLM to evaluate submissions:
+ORC ships three judges. Any object with `async evaluate(task, submissions) -> Verdict`
+works, including one you write against the [Judge protocol](../protocols/judge.md).
 
 ```python
-from dynabots_orc import LLMJudge
+from orc import ConsensusJudge, LLMJudge, MetricsJudge
 from dynabots_core.providers import OllamaProvider
 
-llm = OllamaProvider(model="qwen2.5:7b")
-judge = LLMJudge(llm)
-
-arena = Arena(agents=[...], judge=judge)
+llm_judge = LLMJudge(OllamaProvider(model="qwen2.5:7b"))   # asks a model to compare
+metrics_judge = MetricsJudge()                             # latency, cost, optional accuracy check
+consensus = ConsensusJudge([llm_judge, metrics_judge])     # majority vote
 ```
 
-### Metrics Judge
-
-Score by metrics (latency, cost, accuracy):
-
-```python
-from dynabots_orc import MetricsJudge
-
-judge = MetricsJudge()
-arena = Arena(agents=[...], judge=judge)
-```
-
-### Consensus Judge
-
-Multiple judges vote:
-
-```python
-from dynabots_orc import ConsensusJudge
-
-judges = [LLMJudge(llm1), MetricsJudge()]
-judge = ConsensusJudge(judges)
-
-arena = Arena(agents=[...], judge=judge)
-```
+`LLMJudge` needs a running model server. `MetricsJudge(weights=None, accuracy_checker=None,
+latency_threshold_ms=5000, cost_threshold=0.10)` and `ConsensusJudge(judges,
+require_majority=True, tiebreaker="first")` have the arguments shown.
 
 ---
 
-## Challenge Strategies
+## Challenge strategies
 
-Control when agents challenge the current leader:
-
-### AlwaysChallenge
-
-Challenge the leader every time:
+An agent can carry a `challenge_strategy` attribute that decides whether it challenges. The
+default is `AlwaysChallenge`, which still depends on `challenge_probability`.
 
 ```python
-from dynabots_orc import AlwaysChallenge
+from orc import CooldownStrategy, ReputationBased, SpecialistStrategy
 
-agent.challenge_strategy = AlwaysChallenge()
-```
-
-### ReputationBased
-
-Challenge if reputation is close:
-
-```python
-from dynabots_orc import ReputationBased
-
-agent.challenge_strategy = ReputationBased(threshold=0.05)
-# Challenge if rep differs by 5%
-```
-
-### Cooldown
-
-Wait before challenging again:
-
-```python
-from dynabots_orc import Cooldown
-
-agent.challenge_strategy = Cooldown(trials=5)
-# Don't challenge for 5 trials
-```
-
-### Specialist
-
-Challenge only in your domain:
-
-```python
-from dynabots_orc import Specialist
-
-agent.challenge_strategy = Specialist()
-```
-
----
-
-## Storage (Optional)
-
-Persist executions and reputation:
-
-```python
-from dynabots_orc import Arena
-
-arena = Arena(
-    agents=[...],
-    judge=judge,
-    execution_store=postgres_store,      # Save trials
-    audit_store=blob_store,              # Audit logs
-    reputation_store=postgres_reputation, # Track scores
-)
-```
-
-All optional. Arena works without storage.
-
----
-
-## Callbacks
-
-Respond to events:
-
-```python
-def on_challenge(warlord: str, challenger: str, domain: str):
-    print(f"{challenger} challenges {warlord} for {domain}")
-
-def on_succession(old_warlord: str, new_warlord: str, domain: str):
-    print(f"{new_warlord} defeats {old_warlord}")
-
-def on_trial(result):
-    print(f"Trial completed: {result.winner}")
-
-arena = Arena(
-    agents=[...],
-    judge=judge,
-    on_challenge=on_challenge,
-    on_succession=on_succession,
-    on_trial=on_trial,
-)
-```
-
----
-
-## Domain Routing
-
-Agents in different domains don't compete:
-
-```python
-# Agents
-data_agent = DataAgent()        # domains: ["data", "analytics"]
-report_agent = ReportAgent()    # domains: ["reporting"]
-
-arena = Arena(agents=[data_agent, report_agent], judge=judge)
-
-# These run separate trials (don't compete)
-await arena.process("Fetch data", domain="data")
-await arena.process("Generate report", domain="reporting")
-
-# These compete (same domain)
-await arena.process("Analyze sales", domain="analytics")
-# Both data_agent and report_agent can handle "analytics"
-# They compete via trial
-```
-
----
-
-## Advanced Usage
-
-### Custom Result Handling
-
-```python
-result = await arena.process("task", domain="analytics")
-
-print(result.winner)           # Winning agent
-print(result.was_challenged)   # Was there a trial?
-print(result.verdict)          # Judge's verdict
-print(result.submissions)      # All submissions (if available)
-```
-
-### Monitor Progress
-
-```python
-# Check current warlords
-for domain, warlord in arena.get_warlords().items():
-    print(f"{domain}: {warlord}")
-
-# Leaderboard by domain
-for domain in ["data", "analytics", "reporting"]:
-    top = arena.get_leaderboard(domain, limit=3)
-    print(f"\n{domain.upper()}:")
-    for entry in top:
-        print(f"  {entry['agent']}: {entry['reputation']:.2f}")
-```
-
-### Trial History Analysis
-
-```python
-# Get all trials
-trials = arena.get_trial_history()
-
-# Filter by domain
-analytics_trials = [t for t in trials if t.domain == "analytics"]
-
-# Analyze patterns
-for trial in analytics_trials:
-    print(f"Trial in {trial.domain}: {trial.winner} won")
-```
-
----
-
-## Real-World Example
-
-```python
-import asyncio
-from dynabots_orc import Arena, LLMJudge, ReputationBased
-from dynabots_core import TaskResult
-from dynabots_core.providers import OllamaProvider
 
 class WebSearchAgent:
+    name = "WebSearchAgent"
+    capabilities = ["search_web"]
+    domains = ["search"]
     challenge_strategy = ReputationBased(threshold=0.1)
+    # ... process_task and health_check as above
 
-    @property
-    def name(self) -> str:
-        return "WebSearchAgent"
 
-    @property
-    def capabilities(self) -> list[str]:
-        return ["search_web"]
-
-    @property
-    def domains(self) -> list[str]:
-        return ["search", "information"]
-
-    async def process_task(self, task: str, context: dict) -> TaskResult:
-        # Real web search would go here
-        return TaskResult.success(
-            task_id=context["task_id"],
-            data={"results": [{"title": "...", "url": "..."}]}
-        )
-
-    async def health_check(self) -> bool:
-        return True
-
-class LocalKBAgent:
-    challenge_strategy = ReputationBased(threshold=0.05)
-
-    @property
-    def name(self) -> str:
-        return "LocalKBAgent"
-
-    @property
-    def capabilities(self) -> list[str]:
-        return ["search_kb"]
-
-    @property
-    def domains(self) -> list[str]:
-        return ["search", "information"]
-
-    async def process_task(self, task: str, context: dict) -> TaskResult:
-        # Search local knowledge base
-        return TaskResult.success(
-            task_id=context["task_id"],
-            data={"results": [{"doc": "...", "excerpt": "..."}]}
-        )
-
-    async def health_check(self) -> bool:
-        return True
-
-async def main():
-    llm = OllamaProvider(model="qwen2.5:7b")
-    judge = LLMJudge(llm)
-
-    arena = Arena(
-        agents=[WebSearchAgent(), LocalKBAgent()],
-        judge=judge,
-    )
-
-    # Simulate search queries
-    queries = [
-        "What is Python?",
-        "How does OAuth work?",
-        "Latest AI news",
-    ]
-
-    for query in queries:
-        print(f"\nQuery: {query}")
-        result = await arena.process(query, domain="search")
-        print(f"Winner: {result.winner}")
-
-    # Final standings
-    print("\nFinal Standings:")
-    leaderboard = arena.get_leaderboard("search")
-    for agent in leaderboard:
-        print(f"  {agent['agent']}: {agent['wins']} wins")
-
-asyncio.run(main())
+# Other strategies:
+CooldownStrategy(base_cooldown=300, loss_multiplier=2.0, max_cooldown=3600)
+SpecialistStrategy(specialties=["search"], min_reputation=0.3)
 ```
 
 ---
 
-## See Also
+## Storage
 
-- [ORC Repository](https://github.com/Lumi-node/ORC)
-- [Agent Protocol](../protocols/agent.md)
-- [Judge Protocol](../protocols/judge.md)
-- [Roadmap](roadmap.md)
+The Arena takes a `ReputationStore` and writes score changes to it. It has no parameters
+for the other storage protocols. See [Storage](../protocols/storage.md).
+
+---
+
+## See also
+
+- [ORC repository](https://github.com/Lumi-node/ORC)
+- [Agent protocol](../protocols/agent.md)
+- [Judge protocol](../protocols/judge.md)
+- [Ideas, not built](roadmap.md)

@@ -135,7 +135,8 @@ import json
 import aiofiles
 
 class FileAuditStore:
-    """Audit store writing to files."""
+    """Audit store writing to files. The workflows/, tasks/<workflow_id>/ and errors/
+    folders under base_dir must exist before the first write."""
 
     def __init__(self, base_dir: str = "./audit_logs"):
         self.base_dir = base_dir
@@ -403,24 +404,21 @@ class PostgresReputationStore:
 
 ## Storage in Orchestration
 
-Example: Using storage with ORC Arena
+ORC's Arena accepts one of these protocols, a `ReputationStore`. It has no parameter for the
+execution, audit or cache stores; nothing in this repository or in ORC calls them.
 
 ```python
-from dynabots_orc import Arena
+from orc import Arena
 
-# With storage
-arena = Arena(
-    agents=[...],
-    judge=judge,
-    execution_store=postgres_execution_store,  # Save trials
-    audit_store=blob_audit_store,              # Immutable logs
-    cache_store=redis_cache,                   # Pattern cache
-    reputation_store=postgres_reputation,       # Track scores
-)
+# With a reputation store
+arena = Arena(agents=[...], judge=judge, reputation_store=postgres_reputation)
 
 # Without storage (still works)
 arena = Arena(agents=[...], judge=judge)
 ```
+
+The Arena writes to the store with `update_reputation()`. It keeps its own in-memory scores
+and does not read them back with `get_reputation()`.
 
 ---
 

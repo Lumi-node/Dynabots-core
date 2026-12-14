@@ -149,21 +149,39 @@ class CalculatorTool:
 
     async def execute(self, expression: str) -> dict:
         """Calculate the expression."""
+        import ast
         import math
+        import operator
+
+        ops = {
+            ast.Add: operator.add,
+            ast.Sub: operator.sub,
+            ast.Mult: operator.mul,
+            ast.Div: operator.truediv,
+            ast.Pow: operator.pow,
+            ast.USub: operator.neg,
+        }
+        funcs = {"sqrt": math.sqrt, "sin": math.sin, "cos": math.cos, "tan": math.tan}
+        names = {"pi": math.pi, "e": math.e}
+
+        def ev(node):
+            if isinstance(node, ast.Expression):
+                return ev(node.body)
+            if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+                return node.value
+            if isinstance(node, ast.Name) and node.id in names:
+                return names[node.id]
+            if isinstance(node, ast.BinOp) and type(node.op) in ops:
+                return ops[type(node.op)](ev(node.left), ev(node.right))
+            if isinstance(node, ast.UnaryOp) and type(node.op) in ops:
+                return ops[type(node.op)](ev(node.operand))
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id in funcs and len(node.args) == 1):
+                return funcs[node.func.id](ev(node.args[0]))
+            raise ValueError("unsupported expression")
 
         try:
-            # Create safe namespace for eval
-            safe_dict = {
-                "sqrt": math.sqrt,
-                "sin": math.sin,
-                "cos": math.cos,
-                "tan": math.tan,
-                "pi": math.pi,
-                "e": math.e,
-                "__builtins__": {},
-            }
-            result = eval(expression, safe_dict)
-            return {"result": result}
+            return {"result": ev(ast.parse(expression, mode="eval"))}
         except Exception as e:
             return {"error": str(e)}
 ```
@@ -334,6 +352,8 @@ The `parameters_schema` is JSON Schema format.
 Provide tools to LLMs for function calling:
 
 ```python
+import json
+
 from dynabots_core import LLMMessage
 from dynabots_core.providers import OllamaProvider
 from dynabots_core.protocols.llm import ToolDefinition
@@ -370,6 +390,8 @@ if response.tool_calls:
     for call in response.tool_calls:
         tool_name = call["function"]["name"]
         tool_args = call["function"]["arguments"]
+        if isinstance(tool_args, str):  # OpenAI returns a JSON string; Anthropic returns a dict
+            tool_args = json.loads(tool_args)
 
         # Execute the tool
         if tool_name == "search_database":

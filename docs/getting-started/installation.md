@@ -53,8 +53,8 @@ pip install dynabots-core[all]
 Clone the repository and install in editable mode:
 
 ```bash
-git clone https://github.com/Lumi-node/Dynabots.git
-cd Dynabots
+git clone https://github.com/Lumi-node/Dynabots-core.git
+cd Dynabots-core
 
 # Install core in development mode
 pip install -e "packages/core[dev]"
@@ -67,24 +67,18 @@ pytest packages/core/tests/ -v
 
 ## Orchestration Packages
 
-### ORC Arena
+### ORC
 
-For competitive agent orchestration:
+For agents that compete for each kind of task:
 
 ```bash
-pip install dynabots-orc
+pip install orc-arena
 ```
 
-### Future Packages
+The import name is `orc`. `orc-arena` brings `dynabots-core` with it. This repository also
+holds `packages/orc`, an earlier copy of the engine named `dynabots-orc`; it is not on PyPI.
 
-More orchestration philosophies coming soon:
-
-- **SAO**: Survival RL / Curriculum Learning
-- **HIVE**: Swarm Intelligence
-- **FORGE**: Adversarial Refinement
-- **HEIST**: Adaptive Workflows
-
-All built on the `dynabots-core` foundation.
+Other orchestration ideas are on the [Ideas](../ecosystem/roadmap.md) page. None is built.
 
 ---
 

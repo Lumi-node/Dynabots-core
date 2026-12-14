@@ -109,7 +109,7 @@ class MyAgent:
 
 - `name`: Unique identifier. Used by orchestration frameworks.
 - `capabilities`: List of capability names (e.g., "search", "analyze"). Used for routing.
-- `domains`: Domain keywords (e.g., "data", "analytics"). Used for smart routing and competition.
+- `domains`: Optional, and not part of the `Agent` protocol. Domain keywords (e.g., "data", "analytics"). ORC's Arena uses them to decide which agents compete for a task, and falls back to `capabilities` when an agent has none.
 
 ### Methods
 
@@ -118,7 +118,7 @@ class MyAgent:
 
 ### Execution Modes
 
-**Smart Mode** (Recommended)
+**Task mode** (`Agent`)
 
 Your agent uses its own LLM to understand the task and pick tools.
 
@@ -130,9 +130,9 @@ async def process_task(self, task: str, context: dict) -> TaskResult:
     return TaskResult.success(task_id=context["task_id"], data=result)
 ```
 
-**Legacy Mode** (Optional)
+**Capability mode** (`LegacyAgent`)
 
-Implement `execute_capability()` for direct capability routing.
+The `LegacyAgent` protocol (in `dynabots_core.protocols.agent`) has `execute_capability()` instead of `process_task()`, for direct capability routing.
 
 ```python
 async def execute_capability(
@@ -319,7 +319,8 @@ Evaluates and compares agent submissions. Used in competitive orchestration.
 ### The Protocol
 
 ```python
-from dynabots_core import Judge, Verdict, Submission
+from dynabots_core import Judge, Verdict
+from dynabots_core.protocols.judge import Submission
 
 class MyJudge:
     async def evaluate(
@@ -424,7 +425,7 @@ History of completed executions.
 from dynabots_core import ExecutionStore
 
 store = MyExecutionStore()
-await store.save_workflow({"id": "wf_001", "status": "completed", ...})
+await store.save_workflow({"id": "wf_001", "status": "completed"})
 
 history = await store.list_workflows(limit=50)
 ```
@@ -437,18 +438,18 @@ Immutable audit logs for compliance.
 from dynabots_core import AuditStore
 
 audit = MyAuditStore()
-await audit.log_workflow("wf_001", {"action": "completed", ...})
+await audit.log_workflow("wf_001", {"action": "completed"})
 ```
 
 ### CacheStore
 
-Pattern cache for O(1) routing.
+Key-value cache, for example of routing decisions.
 
 ```python
 from dynabots_core import CacheStore
 
 cache = MyCacheStore()
-await cache.set("pattern_001", {"agent": "DataAgent", ...})
+await cache.set("pattern_001", {"agent": "DataAgent"})
 
 entry = await cache.get("pattern_001")
 ```

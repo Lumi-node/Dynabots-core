@@ -260,7 +260,7 @@ class TieAwareJudge:
             )
 ```
 
-In orchestration frameworks, a tie usually means the current leader stays (no succession).
+In `orc-arena`, a tie keeps the current leader (no succession). The older `dynabots_orc` copy in this repository does not have that fix.
 
 ---
 
