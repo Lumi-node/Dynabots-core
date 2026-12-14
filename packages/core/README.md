@@ -1,148 +1,104 @@
 # dynabots-core
 
-Core primitives for the DynaBots orchestration framework family.
+dynabots-core is a small Python package of shared interfaces for AI agent systems: protocols for agents, judges, tools and model providers, a `TaskResult` type, and adapters for Ollama, OpenAI and Anthropic, with no required dependencies.
 
-## Overview
+The import name is `dynabots_core`. Python 3.10 or later.
 
-`dynabots-core` provides the foundational building blocks shared across all DynaBots orchestration frameworks:
-
-- **Protocols**: `Agent`, `LLMProvider`, `Judge`, `Tool` - interfaces that define contracts
-- **Value Objects**: `TaskResult`, `LLMMessage`, `LLMResponse` - immutable data structures
-- **Providers**: Ready-to-use LLM adapters for OpenAI, Ollama, Anthropic
-
-## Installation
+## Install
 
 ```bash
-# Core only (bring your own LLM client)
-pip install dynabots-core
-
-# With OpenAI support
-pip install dynabots-core[openai]
-
-# With Ollama (local LLMs)
-pip install dynabots-core[ollama]
-
-# With all providers
-pip install dynabots-core[all]
+pip install dynabots-core                # no dependencies
+pip install "dynabots-core[ollama]"      # with the Ollama client
+pip install "dynabots-core[openai]"      # with the OpenAI SDK
+pip install "dynabots-core[anthropic]"   # with the Anthropic SDK
+pip install "dynabots-core[all]"         # all three
 ```
 
-## Quick Start
+## An agent
 
-### Define an Agent
+An agent is any class with a `name`, a list of `capabilities`, and `process_task` and
+`health_check` methods. The protocol is checked by shape, not by inheritance.
 
 ```python
+import asyncio
+
 from dynabots_core import Agent, TaskResult
 
-class MyAgent:
-    @property
-    def name(self) -> str:
-        return "MyAgent"
 
-    @property
-    def capabilities(self) -> list[str]:
-        return ["search", "summarize"]
+class WordCounter:
+    name = "WordCounter"
+    capabilities = ["count_words"]
 
-    async def process_task(self, task_description: str, context: dict) -> TaskResult:
-        # Your agent logic here
-        result = await self._do_work(task_description)
-        return TaskResult.success(
-            task_id=context["task_id"],
-            data=result
-        )
+    async def process_task(self, task_description, context):
+        words = len(task_description.split())
+        return TaskResult.success(task_id=context["task_id"], data={"words": words})
+
+    async def health_check(self):
+        return True
+
+
+agent = WordCounter()
+print(isinstance(agent, Agent))
+
+result = asyncio.run(agent.process_task("count the words in this task", {"task_id": "t1"}))
+print(result.outcome, result.data)
 ```
 
-### Use an LLM Provider
+It prints:
+
+```text
+True
+TaskOutcome.SUCCESS {'words': 6}
+```
+
+## A model provider
 
 ```python
+import asyncio
+
+from dynabots_core import LLMMessage
 from dynabots_core.providers import OllamaProvider
 
-# Local LLM via Ollama
-llm = OllamaProvider(model="qwen2.5:72b")
+llm = OllamaProvider(model="qwen2.5:7b")  # needs an Ollama server with the model pulled
 
-response = await llm.complete([
-    LLMMessage(role="system", content="You are a helpful assistant."),
-    LLMMessage(role="user", content="Hello!")
-])
-print(response.content)
+
+async def main():
+    reply = await llm.complete([
+        LLMMessage(role="system", content="You are a helpful assistant."),
+        LLMMessage(role="user", content="Hello!"),
+    ])
+    print(reply.content)
+
+
+asyncio.run(main())
 ```
 
-### Create a Judge (for Orc!!)
+`OpenAIProvider(AsyncOpenAI(), model="gpt-4o")` and
+`AnthropicProvider(AsyncAnthropic(), model="claude-opus-5-5")` take a client object you create.
 
-```python
-from dynabots_core import Judge, Verdict
+## The protocols
 
-class LLMJudge:
-    def __init__(self, llm: LLMProvider):
-        self.llm = llm
+| Protocol | What a class must provide |
+|---|---|
+| `Agent` | `name`, `capabilities`, `async process_task(task_description, context) -> TaskResult`, `async health_check() -> bool` |
+| `Judge` | `async evaluate(task, submissions) -> Verdict`, where each `Submission` (in `dynabots_core.protocols.judge`) holds `agent`, `result`, `latency_ms`, `cost` |
+| `LLMProvider` | `async complete(messages, temperature=0.1, max_tokens=2000, json_mode=False, tools=None) -> LLMResponse` |
+| `Tool` | `name`, `description`, `parameters_schema` (JSON Schema), `async execute(**kwargs)` |
 
-    async def evaluate(self, task: str, submissions: list[dict]) -> Verdict:
-        # Compare submissions and pick a winner
-        prompt = f"Task: {task}\n\nSubmission A: {submissions[0]}\nSubmission B: {submissions[1]}\n\nWhich is better?"
-        response = await self.llm.complete([LLMMessage(role="user", content=prompt)])
-        return Verdict(winner=..., reasoning=response.content)
-```
+There are also storage protocols (`ExecutionStore`, `AuditStore`, `CacheStore`,
+`ReputationStore`) and swarm protocols (`SwarmParticipant`, `SwarmMessageBus`).
 
-## Framework Family
+## Orchestrators
 
-This package is part of the DynaBots framework family:
+ORC, where agents compete for each kind of task, is built on these protocols:
+`pip install orc-arena` ([Lumi-node/ORC](https://github.com/Lumi-node/ORC)). Other orchestrators
+named in older documentation have not been written.
 
-| Package | Description |
-|---------|-------------|
-| `dynabots-core` | Shared primitives (this package) |
-| `dynabots` | DAG-based orchestration with parallel waves |
-| `orc` | Challenge-based hierarchy with contested leadership |
+## Links
 
-## Protocols
-
-### Agent
-
-```python
-class Agent(Protocol):
-    @property
-    def name(self) -> str: ...
-
-    @property
-    def capabilities(self) -> list[str]: ...
-
-    async def process_task(self, task_description: str, context: dict) -> TaskResult: ...
-```
-
-### LLMProvider
-
-```python
-class LLMProvider(Protocol):
-    async def complete(
-        self,
-        messages: list[LLMMessage],
-        temperature: float = 0.1,
-        max_tokens: int = 2000,
-        json_mode: bool = False,
-    ) -> LLMResponse: ...
-```
-
-### Judge
-
-```python
-class Judge(Protocol):
-    async def evaluate(self, task: str, submissions: list[dict]) -> Verdict: ...
-```
-
-### Tool
-
-```python
-class Tool(Protocol):
-    @property
-    def name(self) -> str: ...
-
-    @property
-    def description(self) -> str: ...
-
-    @property
-    def parameters_schema(self) -> dict: ...
-
-    async def execute(self, **kwargs) -> Any: ...
-```
+- Documentation: https://lumi-node.github.io/Dynabots-core/
+- Source: https://github.com/Lumi-node/Dynabots-core
 
 ## License
 
-MIT
+Apache License 2.0.

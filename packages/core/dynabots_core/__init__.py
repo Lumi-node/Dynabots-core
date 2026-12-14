@@ -35,7 +35,7 @@ from dynabots_core.protocols.swarm import (
 from dynabots_core.protocols.tool import Tool
 from dynabots_core.value_objects.task_result import TaskOutcome, TaskResult
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"
 
 __all__ = [
     # Protocols - Agent

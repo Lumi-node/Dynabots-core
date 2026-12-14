@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dynabots-core"
-version = "0.1.1"
+version = "0.1.2"
 description = "Core primitives for the DynaBots orchestration framework family"
 readme = "README.md"
 license = "Apache-2.0"
@@ -47,9 +47,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Lumi-node/Dynabots"
-Documentation = "https://github.com/Lumi-node/Dynabots#readme"
-Repository = "https://github.com/Lumi-node/Dynabots"
+Homepage = "https://github.com/Lumi-node/Dynabots-core"
+Documentation = "https://lumi-node.github.io/Dynabots-core/"
+Repository = "https://github.com/Lumi-node/Dynabots-core"
 
 [tool.hatch.build.targets.wheel]
 packages = ["dynabots_core"]
